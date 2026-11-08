@@ -1,76 +1,95 @@
-Si te apareció este error, significa que te olvidaste de usar llaves {} en una estructura de control como if, for, while, else, entre otros.
+Escribiste un `if`, `else`, `for`, `while` o `do` sin llaves `{ }`. En este proyecto, el cuerpo de estas estructuras siempre va entre llaves, aunque tenga una sola instrucción.
 
-Aunque Java permite omitir las llaves si el bloque tiene una sola línea, muchas guías de estilo (y Checkstyle, si está configurado así) exigen siempre ponerlas. Esto no es por capricho: agregar llaves mejora la legibilidad y previene errores difíciles de detectar, especialmente cuando más adelante alguien modifica el código.
-
-## 🔍 ¿Qué es una estructura de control?
-Son instrucciones como if, else, for, while, do-while, switch, etc., que controlan el flujo del programa.
+## ¿Qué hice mal?
+Java te deja omitir las llaves cuando el cuerpo de un `if` o de un ciclo es una sola instrucción. Que el lenguaje lo permita no quiere decir que sea buena idea, y en este proyecto no está permitido.
 
 ```java
-if (condicion) {
-  // bloque de código que se ejecuta si la condición es verdadera
+// Incorrecto: el if no tiene llaves
+if (edad >= 18)
+    System.out.println("Es mayor de edad");
+```
+
+```java
+// Correcto: el cuerpo va entre llaves, aunque sea una sola línea
+if (edad >= 18) {
+    System.out.println("Es mayor de edad");
 }
 ```
 
-## 💥 ¿Qué hice mal?
-Este error aparece cuando usás una estructura de control sin llaves, incluso si el cuerpo tiene solo una línea:
+## ¿Por qué importa?
+Porque es una fuente clásica de errores que **no dan error de compilación**. Imaginate que más adelante querés agregar una segunda instrucción al `if` de arriba:
 
 ```java
-if (edad > 18)
-  System.out.println("Es mayor de edad"); // ❌ Falta de llaves
+// Incorrecto: parece que las dos líneas están dentro del if, pero no
+if (edad >= 18)
+    System.out.println("Es mayor de edad");
+    System.out.println("Puede votar"); // se ejecuta SIEMPRE, sea cual sea la edad
 ```
 
-✔️ En cambio, esto está bien:
+Sin llaves, el `if` solo abarca la primera instrucción. La sangría engaña: la segunda línea *parece* estar adentro, pero Java ignora la sangría. El programa compila, corre, y muestra "Puede votar" para alguien de 10 años. Con llaves, este error es imposible:
 
 ```java
-if (edad > 18) {
-  System.out.println("Es mayor de edad"); // ✅ Con llaves
+// Correcto
+if (edad >= 18) {
+    System.out.println("Es mayor de edad");
+    System.out.println("Puede votar");
 }
 ```
 
-## 🧠 ¿Y por qué es importante?
-Porque agregar una segunda línea sin llaves rompe el comportamiento esperado, ¡y no da error de compilación! Mirá este ejemplo:
+## Cómo corregirlo
+1. Buscá la estructura que marca el error.
+2. Agregá `{` al final de la línea del `if`, `for`, etc.
+3. Agregá `}` en una línea nueva, después de la instrucción del cuerpo.
+
+## Más ejemplos
+Un ciclo `for`:
 
 ```java
-if (edad > 18)
-  System.out.println("Mayor de edad");
-  System.out.println("Puede votar"); // ❗ Siempre se ejecuta, aunque edad <= 18
-```
-
-Con llaves, eso no pasa:
-
-```java
-if (edad > 18) {
-  System.out.println("Mayor de edad");
-  System.out.println("Puede votar"); // ✅ Ambas dentro del if
-}
-```
-
-## ✅ ¿Cómo evito este error?
-Simple: usá llaves siempre, incluso si el bloque tiene una sola línea. Es una buena práctica que mejora la claridad y evita errores futuros.
-
-👍 Buenos ejemplos:
-```java
-if (activo) {
-  procesar();
-}
-
-for (int i = 0; i < 10; i++) {
-  System.out.println(i);
-}
-
-else {
-  mostrarMensaje();
-}
-```
-
-## 👎 Malos ejemplos:
-```java
-if (activo)
-  procesar();         // ❌ sin llaves
-
+// Incorrecto
 for (int i = 0; i < 10; i++)
-  System.out.println(i); // ❌ sin llaves
-
-else
-  mostrarMensaje();   // ❌ sin llaves
+    System.out.println(i);
 ```
+
+```java
+// Correcto
+for (int i = 0; i < 10; i++) {
+    System.out.println(i);
+}
+```
+
+Un `if` con `else`, ambos necesitan llaves:
+
+```java
+// Incorrecto
+if (activo)
+    procesar();
+else
+    mostrarMensaje();
+```
+
+```java
+// Correcto
+if (activo) {
+    procesar();
+} else {
+    mostrarMensaje();
+}
+```
+
+Un `if` escrito en una sola línea:
+
+```java
+// Incorrecto
+if (lista.isEmpty()) return;
+```
+
+```java
+// Correcto
+if (lista.isEmpty()) {
+    return;
+}
+```
+
+## Para tener en cuenta
+- La excepción es `else if`: no hace falta escribir `else { if (...) { } }`. El `if` que sigue al `else` ya cuenta como su cuerpo.
+- Sobre dónde ubicar las llaves, ver [LeftCurlyEol](checkstyle-LeftCurlyEol) y [RightCurlySame](checkstyle-RightCurlySame).

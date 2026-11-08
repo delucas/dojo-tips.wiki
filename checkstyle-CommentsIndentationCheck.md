@@ -1,91 +1,84 @@
-Si te apareció este error, significa que un comentario en tu código no está bien indentado: no respeta el mismo nivel de indentación que el bloque de código al que pertenece.
+Un comentario tiene una sangría distinta a la del código que lo rodea. En este proyecto, un comentario en su propia línea va alineado con el código que describe.
 
-Aunque los comentarios no afectan el funcionamiento del programa, ubicarlos correctamente mejora muchísimo la legibilidad, y hace que no "rompan" el flujo visual del código. Un comentario mal alineado puede generar confusión, parecer que pertenece a otro bloque o simplemente hacer que el código se vea desprolijo.
+## ¿Qué hice mal?
+Un comentario en su propia línea (con `//` o `/* ... */`) habla del código que tiene debajo. Por eso tiene que tener la misma sangría que ese código: ni más a la izquierda ni más a la derecha.
 
-## 🔍 ¿Qué es un comentario mal indentado?
-Es un comentario que no está alineado con el código que lo acompaña. Debería tener el mismo nivel de sangría (espacios) que la línea de código a la que se refiere.
-
-Por ejemplo, si una línea de código está indentada con 4 espacios, su comentario también debería estarlo:
-
-✔️ Comentario bien indentado:
 ```java
+// Incorrecto: el comentario quedó pegado al margen
+public void saludar() {
+// Muestra un saludo en consola
+    System.out.println("Hola");
+}
+```
+
+```java
+// Correcto: el comentario está al mismo nivel que la línea que describe
 public void saludar() {
     // Muestra un saludo en consola
     System.out.println("Hola");
 }
 ```
 
-❌ Comentario mal indentado:
+## ¿Por qué importa?
+La sangría indica a qué bloque pertenece cada cosa, y eso incluye a los comentarios. Un comentario pegado al margen parece hablar de la clase entera; uno que está más adentro que el código parece pertenecer a un bloque que no existe. En los dos casos, quien lee tiene que detenerse a pensar a qué se refiere.
+
+Además, un comentario desalineado rompe la "forma" del código, que es lo primero que mirás para entender su estructura.
+
+## Cómo corregirlo
+1. Mirá la línea de código que está justo debajo del comentario.
+2. Dale al comentario exactamente la misma sangría.
+3. Si es un comentario de varias líneas (`/* ... */`), alineá todas sus líneas con el mismo criterio.
+
+El IDE lo hace solo: en Eclipse, seleccioná el código y presioná *Ctrl+I*.
+
+## Más ejemplos
+Un comentario más adentro que el código:
+
 ```java
+// Incorrecto
 public void saludar() {
-// Muestra un saludo en consola (muy pegado a la izquierda)
+            // Muestra un saludo en consola
     System.out.println("Hola");
 }
 ```
 
-❌ También está mal si está más adentro que el código:
 ```java
+// Correcto
 public void saludar() {
-        // Muestra un saludo en consola (muy adentro)
+    // Muestra un saludo en consola
     System.out.println("Hola");
 }
 ```
 
-## 💥 ¿Qué hice mal?
-Este error suele aparecer cuando:
-- Ponés un comentario sin la sangría adecuada.
-- Copiás código de otra parte con indentación distinta.
-- Comentás varias líneas sin alinear todas correctamente.
-- Comentás dentro de un bloque, pero dejás el comentario desfasado respecto del código.
+Un comentario de varias líneas antes de un método:
 
-## ✅ ¿Cómo evito este error?
-- Asegurate de alinear los comentarios con el bloque de código al que pertenecen.
-- Usá el formateador del IDE, que normalmente también reubica comentarios.
-- Revisá que los comentarios dentro de métodos estén alineados con el resto del contenido del método.
-- En comentarios multilínea (/* ... */), alineá todos los renglones:
-
-✔️ Correcto:
 ```java
-    /*
-     * Este método calcula la suma
-     * de dos números enteros.
-     */
-    public int sumar(int a, int b) {
-        return a + b;
-    }
-```
+// Incorrecto
+public class Calculadora {
 
-❌ Incorrecto:
-```java
 /*
- * Este método calcula la suma
- * de dos números enteros.
-*/
-    public int sumar(int a, int b) {
-        return a + b;
-    }
-```
-
-## 👍 Buenos ejemplos:
-```java
-public class Calculadora {
-
-    // Método que suma dos enteros
-    public int sumar(int a, int b) {
-        return a + b;
+ * Suma dos números enteros.
+ */
+    public int sumar(int primero, int segundo) {
+        return primero + segundo;
     }
 }
 ```
 
-## 👎 Malos ejemplos:
 ```java
+// Correcto
 public class Calculadora {
 
-// Método que suma dos enteros (❌ mal indentado)
-    public int sumar(int a, int b) {
-        return a + b;
+    /*
+     * Suma dos números enteros.
+     */
+    public int sumar(int primero, int segundo) {
+        return primero + segundo;
     }
 }
 ```
 
-💡 Tip final: aunque parezca un detalle menor, un comentario mal indentado puede hacer que el código se vea desordenado o incluso que se interprete mal. Y Checkstyle ayuda a que eso no pase.
+## Para tener en cuenta
+- Los comentarios al final de una línea de código (`int total = 0; // acumulador`) no tienen este problema: van donde termina la instrucción.
+- Para documentar un método o una clase, en lugar de `/* */` conviene usar Javadoc (`/** */`). Ver [MissingJavadocMethod](checkstyle-MissingJavadocMethodCheck).
+- La sangría del código en general se explica en [Indentation](checkstyle-IndentationCheck).

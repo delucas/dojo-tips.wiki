@@ -1,135 +1,89 @@
-Si te apareció este error, significa que un método o constructor debería tener un comentario Javadoc, pero no lo tiene.
+A un método (o constructor) le falta el comentario Javadoc que explica qué hace. En este proyecto, los métodos públicos tienen que estar documentados.
 
-El objetivo de esta regla es que todos los métodos importantes del proyecto estén documentados, de modo que otros desarrolladores puedan entender fácilmente qué hacen, qué parámetros reciben, qué devuelven y qué excepciones pueden lanzar.
-
-## 🔍 ¿Qué es un comentario Javadoc?
-Un comentario Javadoc es un comentario especial que comienza con /** y que se utiliza para documentar clases, métodos, constructores y otros elementos del código. Por ejemplo:
+## ¿Qué hice mal?
+Un comentario Javadoc es un comentario especial que empieza con `/**` y va justo antes del método. Explica qué hace el método y, con etiquetas que empiezan con `@`, describe qué recibe y qué devuelve:
+- `@param` explica cada parámetro.
+- `@return` explica qué devuelve (si no es `void`).
+- `@throws` explica qué excepciones puede lanzar y cuándo.
 
 ```java
+// Incorrecto: el método no tiene Javadoc
+public double calcularArea(double base, double altura) {
+    return base * altura;
+}
+```
+
+```java
+// Correcto
 /**
  * Calcula el área de un rectángulo.
  *
- * @param base La base del rectángulo.
- * @param altura La altura del rectángulo.
- * @return El área del rectángulo.
+ * @param base el ancho del rectángulo; debe ser mayor que cero
+ * @param altura el alto del rectángulo; debe ser mayor que cero
+ * @return el área, en las mismas unidades que los lados, al cuadrado
  */
 public double calcularArea(double base, double altura) {
     return base * altura;
 }
 ```
 
-Estos comentarios pueden convertirse automáticamente en documentación utilizando la herramienta Javadoc.
+## ¿Por qué importa?
+Un método público es algo que otras partes del programa (y otras personas) van a usar sin leer su código. El Javadoc es lo que les dice cómo usarlo: qué tienen que pasarle, qué les va a devolver y qué puede salir mal. El IDE lo muestra cuando pasás el mouse sobre una llamada al método, así que escribirlo le ahorra trabajo a quien lo use.
 
-## 💥 ¿Qué hice mal?
-El error aparece cuando declarás un método (o un constructor) que debería estar documentado, pero no escribiste su Javadoc. Por ejemplo:
+También te sirve a vos: si no podés explicar en una oración qué hace un método, probablemente está haciendo demasiadas cosas.
 
-```java
-public int sumar(int a, int b) { // ❌
-    return a + b;
-}
-```
+## Cómo corregirlo
+1. Ubicate en la línea anterior a la declaración del método.
+2. Escribí `/**` y presioná Enter: Eclipse arma la estructura con un `@param` por cada parámetro y un `@return` si hace falta.
+3. Escribí una primera oración que diga qué hace el método, empezando con un verbo ("Calcula...", "Devuelve...", "Registra...").
+4. Completá la descripción de cada etiqueta.
 
-La forma correcta es:
-
-```java
-/**
- * Suma dos números enteros.
- *
- * @param a El primer número.
- * @param b El segundo número.
- * @return La suma de ambos números.
- */
-public int sumar(int a, int b) {
-    return a + b;
-}
-```
-
-También aplica a los constructores:
+## Más ejemplos
+Un constructor:
 
 ```java
-public Persona(String nombre) { // ❌
+// Incorrecto
+public Persona(String nombre) {
     this.nombre = nombre;
 }
 ```
 
-Correcto:
-
 ```java
+// Correcto
 /**
- * Crea una nueva persona.
+ * Crea una persona con el nombre indicado.
  *
- * @param nombre El nombre de la persona.
+ * @param nombre el nombre de la persona
  */
 public Persona(String nombre) {
     this.nombre = nombre;
 }
 ```
 
-## 🧠 ¿Por qué existe esta regla?
-Cuando un método está documentado:
-- resulta más fácil entender qué hace sin leer toda su implementación
-- otros desarrolladores pueden usarlo correctamente
-- la documentación puede generarse automáticamente
-- el mantenimiento del código se vuelve mucho más sencillo
-
-Incluso si el método parece obvio hoy, probablemente no lo sea dentro de algunos meses.
-
-## ✅ ¿Cómo evito este error?
-Antes de declarar un método o constructor, agregale un comentario Javadoc que describa:
-- qué hace el método;
-- el significado de cada `@param` (si tiene parámetros)
-- el `@return` (si devuelve un valor)
-- los `@throws` (si puede lanzar excepciones)
-
-No hace falta escribir un comentario extremadamente largo: una explicación breve y clara suele ser suficiente.
-
-En muchos IDEs, como Eclipse, escribir /** justo encima de un método y presionar Enter genera automáticamente la estructura básica del Javadoc.
-
-## 👍 Buenos ejemplos
+Un método que puede lanzar una excepción:
 
 ```java
-/**
- * Devuelve el nombre completo del usuario.
- *
- * @return El nombre y apellido concatenados.
- */
-public String getNombreCompleto() {
-    return nombre + " " + apellido;
+// Incorrecto
+public Alumno buscarAlumno(int legajo) {
+    // ...
 }
+```
 
+```java
+// Correcto
 /**
- * Cambia la contraseña del usuario.
+ * Busca un alumno por su número de legajo.
  *
- * @param nuevaPassword La nueva contraseña.
- */
-public void cambiarPassword(String nuevaPassword) {
-    password = nuevaPassword;
-}
-
-/**
- * Busca un alumno por su legajo.
- *
- * @param legajo El número de legajo.
- * @return El alumno encontrado.
- * @throws IllegalArgumentException Si el legajo es inválido.
+ * @param legajo el número de legajo del alumno
+ * @return el alumno con ese legajo
+ * @throws IllegalArgumentException si no hay ningún alumno con ese legajo
  */
 public Alumno buscarAlumno(int legajo) {
     // ...
 }
 ```
 
-## 👎 Malos ejemplos
-
-```java
-public void guardar() { // ❌
-    // ...
-}
-public String getNombre() { // ❌
-    return nombre;
-}
-public Persona(String nombre) { // ❌
-    this.nombre = nombre;
-}
-```
-
-> **Nota:** Dependiendo de cómo esté configurado Checkstyle en tu proyecto, no todos los métodos tienen que estar documentados. Es común que la regla ignore métodos privados, sobrescritos (`@Override`), getters y setters, métodos muy simples o métodos generados automáticamente. Si un método da este error, significa que, según la configuración del proyecto, ese método sí requiere un comentario Javadoc.
+## Para tener en cuenta
+- Evitá el Javadoc que repite el código: `/** Calcula el área. @param base la base */` no agrega nada. Contá lo que no es obvio: unidades, casos especiales, qué pasa si algo sale mal.
+- Los métodos con `@Override` no necesitan Javadoc: heredan la documentación del método que sobrescriben. Según la configuración, otros métodos (privados o muy cortos) también pueden estar exceptuados; si te aparece este error, es porque la configuración sí lo exige para ese método.
+- La documentación de la clase tiene su propia regla: [MissingJavadocType](checkstyle-MissingJavadocTypeCheck).

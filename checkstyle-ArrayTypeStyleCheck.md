@@ -1,92 +1,75 @@
-Si te apareció este error, significa que la notación de tus arreglos (arrays) no cumple con la convención de estilo configurada.
+Declaraste un arreglo con los corchetes `[]` pegados al nombre de la variable (`int numeros[]`). En este proyecto, los corchetes van pegados al tipo: `int[] numeros`.
 
-En Java existen dos formas de declarar arreglos:
-
-❌ Estilo antiguo (C-style): los corchetes [] pegados al nombre de la variable.
+## ¿Qué hice mal?
+Java acepta dos formas de declarar un arreglo: con los corchetes después del tipo o después del nombre. La segunda existe por herencia del lenguaje C, pero en Java la convención es la primera.
 
 ```java
+// Incorrecto: estilo C, corchetes en el nombre
 int numeros[];
 String nombres[];
 ```
 
-✅ Estilo recomendado (Java-style): los corchetes [] pegados al tipo de dato.
-
 ```java
+// Correcto: estilo Java, corchetes en el tipo
 int[] numeros;
 String[] nombres;
 ```
 
-Checkstyle con ArrayTypeStyleCheck obliga a usar el segundo estilo (Java-style).
+## ¿Por qué importa?
+En Java, "arreglo de enteros" es un tipo en sí mismo: `int[]`. Escribir `int[] numeros` se lee tal cual es: "`numeros` es un arreglo de enteros". En cambio, `int numeros[]` se lee como "`numeros` es un entero"... hasta que llegás al final y ves los corchetes.
 
-## 🔍 ¿Qué es un array mal declarado?
+Además, la forma de C puede llevar a confusiones: en `int notas[], promedio;`, `notas` es un arreglo pero `promedio` es un `int` común, y no es fácil darse cuenta a simple vista.
 
-Es cuando los corchetes [] están después del nombre de la variable en lugar de después del tipo.
+## Cómo corregirlo
+1. Buscá la declaración que marca el error.
+2. Mové los `[]` del nombre al tipo: `int numeros[]` pasa a `int[] numeros`.
 
-❌ Incorrecto:
-
-```java
-int valores[];
-String nombres[];
-```
-
-✔️ Correcto:
+## Más ejemplos
+En los atributos de una clase:
 
 ```java
-int[] valores;
-String[] nombres;
-```
-
-## 💥 ¿Qué hice mal?
-Este error suele aparecer cuando:
-- Venís de lenguajes como C o C++ que usan la notación antigua.
-- Copiás ejemplos de internet donde todavía se usa ese estilo.
-- No conocías la convención moderna de Java.
-
-## ✅ ¿Cómo evito este error?
-- Siempre colocá los corchetes [] inmediatamente después del tipo de dato.
-- Nunca pegues los corchetes al nombre de la variable.
-- Si declarás varias variables, recordá que cada una debe tener su propio [].
-
-✔️ Correcto:
-
-```java
-int[] x, y, z;     // todas son arrays
-```
-
-❌ Incorrecto:
-
-```java
-int x[], y, z[];   // mezcla arrays con no-arrays, poco claro
-```
-
-## 👍 Buenos ejemplos:
-
-```java
-public class Ejemplo {
-
-    private int[] edades;
-    private String[] nombres;
-
-    public void inicializar() {
-        edades = new int[5];
-        nombres = new String[] {"Ana", "Luis", "Juan"};
-    }
+// Incorrecto
+public class Curso {
+    private String alumnos[];
+    private double notas[];
 }
 ```
 
-## 👎 Malos ejemplos:
 ```java
-public class Ejemplo {
-
-    private int edades[];
-    private String nombres[];
-
-    public void inicializar() {
-        edades = new int[5];
-        nombres = new String[] {"Ana", "Luis", "Juan"};
-    }
+// Correcto
+public class Curso {
+    private String[] alumnos;
+    private double[] notas;
 }
 ```
 
-💡 Tip final:
-Aunque ambas formas compilan en Java, el estilo `tipo[] nombre` es el estándar oficial. Checkstyle asegura que tu código sea claro, consistente y fácil de leer para cualquier programador Java.
+En un parámetro, incluido el clásico `main`:
+
+```java
+// Incorrecto
+public static void main(String args[]) {
+    // ...
+}
+```
+
+```java
+// Correcto
+public static void main(String[] args) {
+    // ...
+}
+```
+
+Con valores iniciales:
+
+```java
+// Incorrecto
+int dias[] = {31, 28, 31};
+```
+
+```java
+// Correcto
+int[] dias = {31, 28, 31};
+```
+
+## Para tener en cuenta
+- Declarar varias variables en una línea (`int[] notas, promedios;`) también es un error en este proyecto: ver [MultipleVariableDeclarations](checkstyle-MultipleVariableDeclarationsCheck).

@@ -1,14 +1,10 @@
-Si te apareció este error, significa que una llave de cierre `}` no está sola en su propia línea.
+Una llave de cierre `}` comparte la línea con otra cosa (casi siempre, con otra llave de cierre). En este proyecto, la llave que cierra una clase, un método o un ciclo tiene que estar sola en su línea.
 
-En particular, esta regla controla que cada bloque termine con una llave de cierre ubicada en una línea independiente. Esto mejora la legibilidad del código y permite identificar claramente dónde termina cada bloque.
-
-## 🔍 ¿Qué es una llave de cierre mal ubicada?
-
-Es cuando escribís dos o más llaves de cierre en la misma línea.
-
-❌ Incorrecto:
+## ¿Qué hice mal?
+Cuando un bloque está dentro de otro (un método dentro de una clase, un `if` dentro de un `for`), al final hay que cerrar los dos. Es tentador juntar las llaves en una sola línea, `}}`, pero cada `}` tiene que ir en su propia línea, alineada con el comienzo del bloque que cierra.
 
 ```java
+// Incorrecto: las llaves del método y de la clase están juntas
 public class Persona {
 
     public void saludar() {
@@ -16,9 +12,8 @@ public class Persona {
     }}
 ```
 
-✔️ Correcto:
-
 ```java
+// Correcto: cada llave en su línea
 public class Persona {
 
     public void saludar() {
@@ -27,68 +22,31 @@ public class Persona {
 }
 ```
 
-## 💥 ¿Qué hice mal?
+## ¿Por qué importa?
+La llave de cierre, alineada con la línea que abrió el bloque, te muestra de un vistazo dónde termina cada cosa. Con `}}` esa información se pierde: tenés que contar llaves para saber qué se cerró, y si falta o sobra una es mucho más difícil encontrarla.
 
-Este error suele aparecer cuando:
+También ayuda cuando el código cambia: si mañana tenés que agregar un método a la clase, sabés exactamente en qué línea hacerlo.
 
-* Cerrás varios bloques al mismo tiempo y dejás las llaves juntas.
-* Reacomodás código manualmente y eliminás saltos de línea sin darte cuenta.
-* Copiás y pegás fragmentos de código desde otra fuente.
-* El autoformateador de tu editor no está configurado correctamente.
+## Cómo corregirlo
+1. Buscá la línea con dos (o más) llaves juntas.
+2. Separalas, una por línea.
+3. Indentá cada `}` al mismo nivel que la línea donde empieza su bloque.
 
-Por ejemplo:
+El formateador del IDE (en Eclipse, *Ctrl+Shift+F*) lo corrige solo.
 
-❌ Incorrecto:
+## Más ejemplos
+Bloques anidados dentro de un método:
 
 ```java
-if (condicion) {
-    while (otraCondicion) {
-        hacerAlgo();
+// Incorrecto
+for (int i = 0; i < 10; i++) {
+    if (i % 2 == 0) {
+        System.out.println(i);
     }}
 ```
 
-Aquí se están cerrando dos bloques (`while` e `if`) en la misma línea.
-
-## ✅ ¿Cómo evito este error?
-
-* Cada llave de cierre debe estar en una línea propia.
-* Si cerrás varios bloques seguidos, cada uno debe tener su propia línea.
-* Revisá especialmente el final de métodos, ciclos y estructuras anidadas.
-
-✔️ Correcto:
-
 ```java
-if (condicion) {
-    while (otraCondicion) {
-        hacerAlgo();
-    }
-}
-```
-
-❌ Incorrecto:
-
-```java
-if (condicion) {
-    while (otraCondicion) {
-        hacerAlgo();
-    }}
-```
-
-## 👍 Buenos ejemplos:
-
-```java
-public class Calculadora {
-
-    public int sumar(int a, int b) {
-        if (a > 0 && b > 0) {
-            return a + b;
-        }
-        return 0;
-    }
-}
-```
-
-```java
+// Correcto
 for (int i = 0; i < 10; i++) {
     if (i % 2 == 0) {
         System.out.println(i);
@@ -96,26 +54,21 @@ for (int i = 0; i < 10; i++) {
 }
 ```
 
-## 👎 Malos ejemplos:
+Una instrucción en la misma línea que la llave de cierre:
 
 ```java
-public class Calculadora {
-
-    public int sumar(int a, int b) {
-        if (a > 0 && b > 0) {
-            return a + b;
-        }
-        return 0;
-    }}
+// Incorrecto
+while (quedanDatos()) {
+    procesar(); }
 ```
 
 ```java
-for (int i = 0; i < 10; i++) {
-    if (i % 2 == 0) {
-        System.out.println(i);
-    }}
+// Correcto
+while (quedanDatos()) {
+    procesar();
+}
 ```
 
-💡 Tip final:
-
-Cuando varios bloques terminan uno dentro de otro, puede ser tentador cerrar todas las llaves juntas. Sin embargo, dejar cada `}` en su propia línea hace que la estructura del programa sea mucho más fácil de leer. Checkstyle verifica esta regla para mantener el código claro y consistente.
+## Para tener en cuenta
+- Esta regla se aplica a clases, métodos, constructores, `for`, `while` y `switch`. Las llaves que cierran un `if`, un `try` o un `do` siguen otra regla, porque pueden compartir la línea con el `else`, el `catch` o el `while` que viene después: ver [RightCurlySame](checkstyle-RightCurlySame).
+- Para la llave de apertura, ver [LeftCurlyEol](checkstyle-LeftCurlyEol).

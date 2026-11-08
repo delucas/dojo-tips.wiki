@@ -1,86 +1,95 @@
-Si te apareció este error, significa que falta una línea en blanco entre secciones importantes de tu código, como entre métodos, atributos o bloques lógicos.
+Falta una línea en blanco entre dos partes de tu clase, por ejemplo entre los atributos y el primer método, o entre dos métodos. En este proyecto, esas partes se separan con una línea vacía.
 
-Aunque parezca un detalle menor, separar visualmente las partes del código con líneas en blanco mejora mucho la legibilidad. Nos ayuda a identificar rápidamente dónde empieza y termina cada cosa. Cuando todo está amontonado, el código se vuelve más difícil de leer, mantener y depurar.
-
-## 🔍 ¿Qué es un "separador de línea en blanco"?
-Es simplemente una línea vacía (sin código ni comentarios) que usás para separar bloques de código independientes. Por ejemplo, entre dos métodos o después de los atributos de una clase.
+## ¿Qué hice mal?
+Una clase tiene partes bien distintas: los `import`, los atributos, los constructores y los métodos. Entre cada una de esas partes (y entre un método y el siguiente) tiene que haber una línea en blanco.
 
 ```java
+// Incorrecto: el método está pegado a los atributos y al otro método
 public class Usuario {
-  private String nombre;
-  private int edad;
-
-  public String getNombre() {
-    return nombre;
-  }
+    private String nombre;
+    private int edad;
+    public String getNombre() {
+        return nombre;
+    }
+    public int getEdad() {
+        return edad;
+    }
 }
 ```
-Sin esa línea vacía entre los atributos y el método, se ve más apretado y confuso.
-
-## 💥 ¿Qué hice mal?
-Este error ocurre cuando omitís una línea en blanco obligatoria según la configuración. Algunos ejemplos comunes:
 
 ```java
+// Correcto
 public class Usuario {
-  private String nombre;
-  private int edad;
-  public String getNombre() { // ❌ falta línea en blanco antes del método
-    return nombre;
-  }
+    private String nombre;
+    private int edad;
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
 }
 ```
-✔️ En cambio, esto está bien:
+
+## ¿Por qué importa?
+Las líneas en blanco funcionan como los espacios entre párrafos de un texto: te permiten ver dónde termina una idea y empieza otra. En una clase sin separaciones, todos los métodos se funden en un solo bloque, y para encontrar dónde empieza cada uno tenés que leer línea por línea.
+
+Con una línea en blanco entre métodos, podés recorrer la clase de un vistazo y ubicar enseguida el método que buscás.
+
+## Cómo corregirlo
+Agregá una línea en blanco:
+- después de la línea `package` y después del bloque de `import`;
+- entre el último atributo y el primer constructor o método;
+- entre cada constructor o método y el siguiente.
+
+El formateador del IDE (en Eclipse, *Ctrl+Shift+F*) agrega estas líneas solo.
+
+## Más ejemplos
+Después de los `import`:
 
 ```java
-public class Usuario {
-  private String nombre;
-  private int edad;
-
-  public String getNombre() {
-    return nombre;
-  }
+// Incorrecto
+import java.util.List;
+public class Curso {
+    // ...
 }
 ```
 
-## 🧠 ¿Dónde se espera una línea en blanco?
-Depende de la configuración, pero generalmente se exige:
-- Entre campos (atributos) y métodos.
-- Entre dos métodos.
-- Después de bloques estáticos (static { ... }).
-- Después de comentarios que están al principio de una clase o método.
-- También puede marcar error si agregás demasiadas líneas en blanco seguidas.
-
-## ✅ ¿Cómo evito este error?
-Agregá una línea vacía entre los bloques lógicos principales de tu código. No pongas varias líneas en blanco seguidas, ni pongas líneas en blanco dentro de un método entre líneas que pertenecen juntas.
-
-💡 Tip: Usá herramientas como el formatter del IDE para que te lo corrija automáticamente, o configurá reglas de estilo para que lo haga por vos al guardar el archivo.
-
-## 👍 Buenos ejemplos:
 ```java
-public class Producto {
-  private String nombre;
-  private double precio;
+// Correcto
+import java.util.List;
 
-  public String getNombre() {
-    return nombre;
-  }
-
-  public double getPrecio() {
-    return precio;
-  }
+public class Curso {
+    // ...
 }
 ```
 
-## 👎 Malos ejemplos:
+Entre el constructor y un método:
+
 ```java
-public class Producto {
-  private String nombre;
-  private double precio;
-  public String getNombre() {  // ❌ falta línea en blanco antes del método
+// Incorrecto
+public Producto(String nombre) {
+    this.nombre = nombre;
+}
+public String getNombre() {
     return nombre;
-  }
-  public double getPrecio() { // ❌ sin separación entre métodos
-    return precio;
-  }
 }
 ```
+
+```java
+// Correcto
+public Producto(String nombre) {
+    this.nombre = nombre;
+}
+
+public String getNombre() {
+    return nombre;
+}
+```
+
+## Para tener en cuenta
+- Los atributos seguidos pueden ir sin línea en blanco entre ellos, como en los ejemplos.
+- Con una línea en blanco alcanza; no hace falta dejar varias.
+- Dentro de un método también podés usar líneas en blanco para separar pasos distintos, aunque esta regla no lo exige.

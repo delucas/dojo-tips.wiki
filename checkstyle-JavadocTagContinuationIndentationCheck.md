@@ -1,103 +1,72 @@
-Si te apareció este error, significa que una línea que continúa la descripción de una etiqueta de Javadoc (como `@param`, `@return` o `@throws`) no está correctamente indentada.
+La descripción de una etiqueta de Javadoc (`@param`, `@return`, `@throws`, ...) ocupa varias líneas, y la continuación no tiene sangría. En este proyecto, las líneas que continúan una etiqueta llevan 4 espacios de sangría extra: el espacio de siempre después del `*`, más 4.
 
-El objetivo de esta regla es que los comentarios Javadoc tengan un formato uniforme y sean fáciles de leer. Cuando una descripción ocupa varias líneas, las líneas siguientes deben comenzar alineadas con el texto de la descripción, no pegadas al margen.
-
-## 🔍 ¿Qué es una continuación de una etiqueta Javadoc?
-Es cuando la explicación de una etiqueta no entra en una sola línea y continúa en la siguiente. Por ejemplo:
+## ¿Qué hice mal?
+Cuando la descripción de una etiqueta no entra en una línea, sigue en la de abajo. Esa línea de continuación tiene que estar corrida 4 espacios hacia la derecha respecto del texto normal, para que se note que todavía pertenece a la etiqueta anterior.
 
 ```java
+// Incorrecto: la segunda línea arranca pegada al *
 /**
- * @param nombre Nombre de la persona que será saludada y que
- * continúa la descripción sin la indentación correcta. // ❌
+ * @param nombre nombre de la persona a saludar, tal como
+ * lo escribió en el formulario de registro
  */
 ```
 
-## 💥 ¿Qué hice mal?
-Después de una etiqueta como `@param`, `@return` o `@throws`, las líneas que continúan la descripción deben estar indentadas para indicar claramente que siguen perteneciendo a esa misma etiqueta.
-
-Este ejemplo da error:
-
 ```java
+// Correcto: la continuación lleva 4 espacios de sangría
 /**
- * @param nombre Nombre de la persona que será saludada y que
- * continúa la descripción. // ❌
+ * @param nombre nombre de la persona a saludar, tal como
+ *     lo escribió en el formulario de registro
  */
 ```
 
-En cambio, esta versión está bien:
+## ¿Por qué importa?
+Cuando un método tiene varios parámetros con descripciones largas, la sangría es lo que te permite ver dónde termina la descripción de uno y empieza la del siguiente. Sin sangría, todas las líneas se ven iguales y hay que leer palabra por palabra para encontrar el siguiente `@param`.
+
+Es el mismo recurso que usamos en el código: lo que pertenece a algo va más adentro.
+
+## Cómo corregirlo
+1. Buscá la línea que marca el error: es la continuación de una etiqueta.
+2. Agregá 4 espacios más entre el `*` y el texto (en total quedan 5): ` *     lo escribió...`.
+3. Hacé lo mismo con las demás líneas de continuación de esa etiqueta.
+
+## Más ejemplos
+Con `@return`:
 
 ```java
+// Incorrecto
 /**
- * @param nombre Nombre de la persona que será saludada y que
- *     continúa la descripción.
+ * @return una lista con los alumnos encontrados, ordenada
+ * por apellido
  */
 ```
 
-Otro ejemplo con `@return`:
-
 ```java
+// Correcto
 /**
- * @return Una lista con todos los elementos encontrados según
- * la búsqueda realizada. // ❌
+ * @return una lista con los alumnos encontrados, ordenada
+ *     por apellido
  */
 ```
 
-Correcto:
+Con `@throws`:
 
 ```java
+// Incorrecto
 /**
- * @return Una lista con todos los elementos encontrados según
- *     la búsqueda realizada.
+ * @throws IllegalArgumentException si el monto es negativo o
+ * supera el saldo disponible
  */
 ```
 
-## 🧠 ¿Por qué existe esta regla?
-La indentación permite distinguir fácilmente dónde empieza una etiqueta y dónde termina su descripción, especialmente cuando las explicaciones ocupan varias líneas.
-
-Sin una indentación consistente, los comentarios son más difíciles de leer y mantener.
-
-## ✅ ¿Cómo evito este error?
-La solución es sencilla: si la descripción de una etiqueta ocupa más de una línea, asegurate de que todas las líneas de continuación estén indentadas.
-
-Esto aplica a etiquetas como:
-- `@param`
-- `@return`
-- `@throws`
-- `@exception`
-- `@deprecated`
-- y cualquier otra etiqueta de Javadoc que tenga una descripción.
-
-Si usás Eclipse, normalmente el formateador de código puede corregir automáticamente la indentación del Javadoc
-
-## 👍 Buenos ejemplos
-
 ```java
+// Correcto
 /**
- * @param usuario Usuario que realizará la operación y cuya
- *     información será validada antes de continuar.
- */
-/**
- * @return El resultado del cálculo realizado. Si ocurre un error,
- *     se devuelve un valor por defecto.
- */
-/**
- * @throws IllegalArgumentException Si el parámetro recibido es
- *     inválido o se encuentra fuera del rango permitido.
+ * @throws IllegalArgumentException si el monto es negativo o
+ *     supera el saldo disponible
  */
 ```
 
-## 👎 Malos ejemplos
-```java
-/**
- * @param usuario Usuario que realizará la operación y cuya
- * información será validada antes de continuar. // ❌
- */
-/**
- * @return El resultado del cálculo realizado. Si ocurre un error,
- * se devuelve un valor por defecto. // ❌
- */
-/**
- * @throws IllegalArgumentException Si el parámetro recibido es
- * inválido o se encuentra fuera del rango permitido. // ❌
- */
-```
+## Para tener en cuenta
+- La sangría se aplica solo a las líneas de **continuación**. La línea de la etiqueta (`* @param ...`) va sin sangría extra.
+- Si podés, escribí descripciones cortas que entren en una línea: muchas veces no hace falta continuar.
+- Los párrafos del texto descriptivo (antes de las etiquetas) siguen otra regla: [JavadocParagraph](checkstyle-JavadocParagraphCheck).

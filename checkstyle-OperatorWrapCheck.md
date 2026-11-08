@@ -1,107 +1,84 @@
-Si te apareció este error, significa que un operador quedó en una posición incorrecta al dividir una expresión en varias líneas.
+Partiste una expresión larga en varias líneas y dejaste el operador (`+`, `&&`, `||`, ...) al final de la línea que se corta. En este proyecto, el operador va al principio de la línea nueva.
 
-Cuando una expresión es demasiado larga y necesitás hacer un salto de línea, el proyecto define una forma consistente de ubicar los operadores (`+`, `-`, `&&`, `||`, `==`, etc.). En esta configuración, los operadores deben quedar al final de la línea anterior, no al comienzo de la siguiente.
-
-Mantener siempre el mismo estilo hace que las expresiones largas sean más fáciles de leer y evita discusiones sobre el formato del código.
-
-## 🔍 ¿Qué significa "envolver" un operador?
-"Envolver" (wrap) un operador significa dividir una expresión en varias líneas porque no entra cómodamente en una sola. Por ejemplo, esta expresión puede escribirse en varias líneas:
+## ¿Qué hice mal?
+Cuando una expresión no entra en una línea, la cortamos en varias. La pregunta es dónde queda el operador que une las partes: ¿al final de la línea que se corta o al principio de la siguiente? En este proyecto va **al principio de la línea nueva**, encabezando lo que se agrega.
 
 ```java
+// Incorrecto: el + quedó al final de la línea
 int total = precio +
-    impuesto +
-    descuento;
+        impuesto +
+        envio;
 ```
 
-La regla verifica que los operadores estén ubicados donde indica el estilo del proyecto.
-
-## 💥 ¿Qué hice mal?
-
-El error aparece cuando hacés un salto de línea y dejás el operador en el lugar incorrecto. Por ejemplo:
-
 ```java
+// Correcto: cada línea nueva empieza con el operador
 int total = precio
-    + impuesto
-    + descuento; // ❌
+        + impuesto
+        + envio;
 ```
 
-En cambio, esta versión está bien:
+## ¿Por qué importa?
+Cuando leés código, tu vista recorre el borde izquierdo de las líneas. Si el operador está ahí, ves de un vistazo que la línea continúa una expresión anterior, y además **cómo** se conecta: `+` suma, `&&` exige las dos condiciones, `||` alcanza con una. En una condición larga, esto te deja leer la lógica de arriba abajo sin buscar el operador al final de cada renglón, donde es fácil pasarlo por alto.
+
+Ninguna de las dos posiciones es "la correcta" en Java en general (hay proyectos que eligen la otra); lo importante es que dentro de un mismo proyecto se use siempre la misma.
+
+## Cómo corregirlo
+1. Buscá la línea que marca el error: va a terminar con un operador.
+2. Mové ese operador al principio de la línea siguiente, dejando un espacio entre el operador y lo que sigue.
+3. Repetí con cada línea de la expresión que esté en la misma situación.
+
+Esto vale para los operadores aritméticos (`+ - * / %`), los lógicos (`&& ||`), los de comparación (`== != < > <= >=`), el `?` del operador ternario e `instanceof`, entre otros. La asignación (`=`) no está incluida.
+
+## Más ejemplos
+Una condición con operadores lógicos:
 
 ```java
-int total = precio +
-    impuesto +
-    descuento;
-```
-
-Lo mismo ocurre con operadores lógicos:
-
-```java
-if (esAdministrador
-    || esProfesor
-    || esAyudante) { // ❌
-    ...
-}
-```
-
-Correcto:
-
-```java
+// Incorrecto
 if (esAdministrador ||
-    esProfesor ||
-    esAyudante) {
-    ...
+        esDocente) {
+    habilitarEdicion();
 }
 ```
 
-## 🧠 ¿Por qué existe esta regla?
-Cuando todos los operadores se colocan siempre en la misma posición:
-- las expresiones largas son más fáciles de seguir
-- el código tiene un aspecto uniforme
-- resulta más sencillo detectar qué partes pertenecen a una misma operación
-
-Lo importante no es que un estilo sea "mejor" que otro, sino que todo el proyecto use el mismo.
-
-# ✅ ¿Cómo evito este error?
-Si necesitás dividir una expresión en varias líneas, dejá el operador al final de la línea anterior. Esto aplica a operadores como:
-- `+`, `-`, `*`, `/`, `%`
-- `&&`, `||`, `==`, `!=`
-- `<`, `>`, `<=`, `>=`
-` y muchos otros operadores de Java.
-
-💡 Si usás Eclipse, el formateador de código suele colocar automáticamente los operadores en la posición esperada por el estilo configurado.
-
-## 👍 Buenos ejemplos
 ```java
-String nombreCompleto = nombre +
-    " " +
-    apellido;
-
-if (edad >= 18 &&
-    tieneDocumento &&
-    aprobóExamen) {
-    habilitarIngreso();
+// Correcto
+if (esAdministrador
+        || esDocente) {
+    habilitarEdicion();
 }
+```
 
+Una concatenación de textos:
+
+```java
+// Incorrecto
+String saludo = "Hola, " + nombre +
+        ". Tenés " + cantidad + " mensajes nuevos.";
+```
+
+```java
+// Correcto
+String saludo = "Hola, " + nombre
+        + ". Tenés " + cantidad + " mensajes nuevos.";
+```
+
+Una cuenta entre paréntesis:
+
+```java
+// Incorrecto
 double promedio = (nota1 +
-    nota2 +
-    nota3) / 3;
+        nota2 +
+        nota3) / 3;
 ```
 
-## 👎 Malos ejemplos
 ```java
-String nombreCompleto = nombre
-    + " "
-    + apellido; // ❌
-
-if (edad >= 18
-    && tieneDocumento
-    && aprobóExamen) { // ❌
-    habilitarIngreso();
-}
-
+// Correcto
 double promedio = (nota1
-    + nota2
-    + nota3) / 3; // ❌
+        + nota2
+        + nota3) / 3;
 ```
- 
-> **Nota:** La posición correcta del operador depende de la configuración de Checkstyle. En algunos proyectos se exige que el operador quede al comienzo de la línea siguiente, mientras que en otros (como este) debe quedar al final de la línea anterior. Si aparece este error, seguí el estilo definido por la configuración del proyecto.
+
+## Para tener en cuenta
+- Las líneas que continúan una expresión llevan más sangría que la primera (en los ejemplos, 8 espacios). Así, en un `if`, la condición no queda alineada con el cuerpo y se distingue a simple vista dónde termina una y empieza el otro.
+- Lo más común es cortar una línea porque se pasó del máximo de caracteres (ver [LineLength](checkstyle-LineLengthCheck)). Cuando lo hagas, cortá antes del operador.
+- El formateador de Eclipse (*Ctrl+Shift+F*), con su configuración por defecto, ya corta las líneas antes del operador, como pide esta regla.

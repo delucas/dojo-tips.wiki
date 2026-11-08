@@ -1,54 +1,48 @@
-Si te apareció este error, significa que un comentario Javadoc no tiene los párrafos correctamente formateados.
+Un comentario Javadoc tiene más de un párrafo y el segundo (o alguno de los siguientes) no empieza con `<p>`. En este proyecto, cada párrafo nuevo de un Javadoc se separa con una línea en blanco y empieza con `<p>`.
 
-Cuando un comentario tiene más de un párrafo, Checkstyle exige que cada nuevo párrafo comience con la etiqueta HTML `<p>`. Esto ayuda a que la documentación se vea correctamente al generar el Javadoc y mantiene un formato consistente en todo el proyecto.
-
-## 🔍 ¿Qué es un párrafo en Javadoc?
-Un párrafo es un bloque de texto separado de otro por una línea en blanco. Por ejemplo, este comentario tiene dos párrafos:
+## ¿Qué hice mal?
+El texto de un Javadoc se interpreta como HTML, y en HTML una línea en blanco **no** crea un párrafo nuevo. Para que la documentación generada muestre dos párrafos separados, hay que marcar el comienzo del nuevo con `<p>`, pegado a la primera palabra.
 
 ```java
+// Incorrecto: el segundo párrafo no tiene <p>
 /**
- * Calcula el promedio de una lista de valores.
+ * Calcula el promedio de una lista de notas.
  *
- * Este método ignora los valores nulos antes de realizar el cálculo.
+ * Las notas nulas se ignoran antes de hacer el cálculo.
  */
 ```
 
-Sin embargo, para Javadoc ese segundo párrafo debería comenzar con `<p>`.
-
-## 💥 ¿Qué hice mal?
-El error aparece cuando dejás una línea en blanco para comenzar un nuevo párrafo, pero no agregás la etiqueta `<p>`. Este ejemplo da error:
-
 ```java
+// Correcto
 /**
- * Calcula el promedio de una lista de valores.
+ * Calcula el promedio de una lista de notas.
  *
- * Este método ignora los valores nulos antes de realizar el cálculo. // ❌
+ * <p>Las notas nulas se ignoran antes de hacer el cálculo.
  */
 ```
 
-La forma correcta es:
+## ¿Por qué importa?
+Sin el `<p>`, el Javadoc se ve bien en el código, pero en la documentación generada (y en la ayuda que te muestra el IDE) los dos párrafos aparecen pegados en uno solo. Lo que escribiste separado para que se lea mejor termina mezclado.
 
+## Cómo corregirlo
+1. Buscá el párrafo que marca el error.
+2. Asegurate de que haya una línea en blanco (solo con `*`) antes de él.
+3. Agregá `<p>` al principio, **pegado** a la primera palabra: `<p>Las notas...`.
+
+No hace falta cerrar con `</p>`. Si el Javadoc tiene un solo párrafo, no lleva `<p>`.
+
+## Más ejemplos
 ```java
-/**
- * Calcula el promedio de una lista de valores.
- *
- * <p>Este método ignora los valores nulos antes de realizar el cálculo.
- */
-```
-
-También ocurre con descripciones más largas:
-
-```java
+// Incorrecto
 /**
  * Busca un usuario por su identificador.
  *
- * Devuelve {@code null} si el usuario no existe. // ❌
+ * Devuelve {@code null} si el usuario no existe.
  */
 ```
 
-Correcto:
-
 ```java
+// Correcto
 /**
  * Busca un usuario por su identificador.
  *
@@ -56,52 +50,24 @@ Correcto:
  */
 ```
 
-## 🧠 ¿Por qué existe esta regla?
-Aunque muchos editores muestran los comentarios correctamente, el generador de Javadoc interpreta el contenido como HTML. Usar `<p>` permite indicar explícitamente dónde comienza un nuevo párrafo, haciendo que la documentación generada sea más consistente y evitando diferencias entre herramientas.
-
-## ✅ ¿Cómo evito este error?
-Cada vez que quieras comenzar un nuevo párrafo dentro de un comentario Javadoc:
-- dejá una línea en blanco
-- hacé que la primera línea del nuevo párrafo empiece con `<p>`
-- no hace falta cerrar la etiqueta con `</p>`.
-- si el comentario tiene un solo párrafo, no necesitás usar `<p>`.
-
-## 👍 Buenos ejemplos
+Un párrafo sin la línea en blanco previa:
 
 ```java
+// Incorrecto
 /**
  * Crea un nuevo usuario con los datos recibidos.
- */
-
-/**
- * Crea un nuevo usuario con los datos recibidos.
- *
- * <p>Si el nombre ya existe, el método lanza una excepción.
- */
-
-/**
- * Obtiene la configuración actual.
- *
- * <p>Si el archivo de configuración no existe, se utilizan los valores
- * predeterminados.
+ * <p>Si el nombre ya existe, lanza una excepción.
  */
 ```
 
-## 👎 Malos ejemplos
-
 ```java
+// Correcto
 /**
  * Crea un nuevo usuario con los datos recibidos.
  *
- * Si el nombre ya existe, el método lanza una excepción. // ❌
- */
-
-/**
- * Obtiene la configuración actual.
- *
- * Se utilizan valores predeterminados cuando no existe un archivo
- * de configuración. // ❌
+ * <p>Si el nombre ya existe, lanza una excepción.
  */
 ```
 
-> **Nota:** Esta regla solo controla los párrafos del texto descriptivo del Javadoc. Las etiquetas como `@param`, `@return` o `@throws` no necesitan comenzar con `<p>`.
+## Para tener en cuenta
+- Las etiquetas como `@param`, `@return` o `@throws` no llevan `<p>`. Para cuando su descripción ocupa varias líneas, ver [JavadocTagContinuationIndentation](checkstyle-JavadocTagContinuationIndentationCheck).

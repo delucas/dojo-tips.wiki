@@ -1,59 +1,85 @@
-Si te apareció este error, significa que hay un espacio incorrecto antes o después de un paréntesis en la lista de parámetros de un método.
+Dejaste un espacio (o un salto de línea) entre el nombre de un método y el paréntesis `(` que abre sus parámetros. En este proyecto, el `(` va pegado al nombre, tanto al declarar el método como al llamarlo.
 
-Aunque parezca un detalle menor, mantener una sintaxis consistente ayuda a que el código sea más legible, evita errores difíciles de detectar y facilita el uso de herramientas automáticas como formatters o linters. En equipos de trabajo, seguir un estilo común permite que todos leamos y escribamos código como si fuera una única voz.
-
-## 🔍 ¿Qué es el "pad" en los parámetros de un método?
-"Pad" se refiere al espaciado. Este chequeo se asegura de que no haya espacios indebidos entre el nombre del método y el paréntesis de apertura, ni entre los paréntesis y los parámetros. También verifica que no haya espacios de más antes del cierre del paréntesis.
-
-Por ejemplo, en un método como este:
+## ¿Qué hice mal?
+El nombre de un método y sus paréntesis forman una sola unidad: `saludar(...)`. Entre el nombre y el `(` no va nada. Esto vale cuando declarás el método, cuando lo llamás y cuando creás un objeto con `new`.
 
 ```java
-public void saludar(String nombre) {}
-```
-todo está bien. Pero si ponés un espacio donde no corresponde, el chequeo falla.
-
-## 💥 ¿Qué hice mal?
-Este error aparece cuando hay espacios extra donde no deberían estar. Algunos casos comunes:
-
-```java
-public void saludar( String nombre) {}   // ❌ espacio después del paréntesis de apertura
-public void saludar(String nombre ) {}   // ❌ espacio antes del paréntesis de cierre
-public void saludar (String nombre) {}   // ❌ espacio entre el nombre del método y el paréntesis
-```
-
-✔️ En cambio, todos estos están bien escritos:
-
-```java
-public void saludar(String nombre) {}     // ✅ correcto
-public int sumar(int a, int b) { return a + b; } // ✅ correcto
-```
-
-## 🧠 ¿Y qué pasa si hay muchos parámetros o están en varias líneas?
-La regla sigue siendo la misma: no deben aparecer espacios entre los paréntesis y los parámetros, ni antes del paréntesis de apertura.
-
-```java
-public void configurar(
-    String nombre,
-    int edad,
-    boolean activo
-) {
-  // ✅ correcto, sin espacios indebidos
+// Incorrecto: espacio entre el nombre y el paréntesis
+public void saludar (String nombre) {
+    System.out.println("Hola " + nombre);
 }
 ```
 
-## ✅ ¿Cómo evito este error?
-Es fácil: escribí los métodos sin espacios innecesarios en los paréntesis. Si usás un IDE como IntelliJ o Eclipse, podés configurar el formateo automático para que te corrija esto automáticamente.
-
-## 👍 Buenos ejemplos:
 ```java
-actualizarDatos(String nombre, int edad)
-procesar()
-setActivo(boolean activo)
+// Correcto
+public void saludar(String nombre) {
+    System.out.println("Hola " + nombre);
+}
 ```
 
-## 👎 Malos ejemplos:
+## ¿Por qué importa?
+En Java, el `(` pegado al nombre es la señal visual de "esto es un método". Así podés distinguir de un vistazo una llamada como `calcular(x)` de una palabra clave como `if (x)`, que sí lleva espacio. Si los métodos también llevan espacio, esa distinción se pierde.
+
+Además, cuando buscás en el código todos los usos de un método, es más fácil encontrarlos si siempre están escritos igual: `saludar(`.
+
+## Cómo corregirlo
+1. Buscá el método que marca el error.
+2. Borrá el espacio entre el nombre y el `(`.
+3. Si el `(` quedó en la línea de abajo, subilo para que quede pegado al nombre.
+
+El formateador del IDE (en Eclipse, *Ctrl+Shift+F*) lo corrige solo.
+
+## Más ejemplos
+Al llamar a un método:
+
 ```java
-actualizarDatos( String nombre, int edad )   // ❌ espacios de más
-procesar ()                                  // ❌ espacio entre el nombre y el paréntesis
-setActivo( boolean activo )                  // ❌ espacios incorrectos en los parámetros
+// Incorrecto
+calculadora.sumar (2, 3);
 ```
+
+```java
+// Correcto
+calculadora.sumar(2, 3);
+```
+
+Al crear un objeto:
+
+```java
+// Incorrecto
+Persona persona = new Persona ("Ana", 20);
+```
+
+```java
+// Correcto
+Persona persona = new Persona("Ana", 20);
+```
+
+Con el paréntesis en otra línea:
+
+```java
+// Incorrecto
+public void configurar
+        (String nombre, int edad) {
+    // ...
+}
+```
+
+```java
+// Correcto
+public void configurar(String nombre, int edad) {
+    // ...
+}
+```
+
+## Para tener en cuenta
+- Si un método tiene muchos parámetros, podés repartirlos en varias líneas. Lo que no podés separar es el nombre del `(`:
+
+  ```java
+  // Correcto
+  public void configurar(String nombre,
+          int edad,
+          boolean activo) {
+      // ...
+  }
+  ```
+- Los espacios *adentro* de los paréntesis los controla [ParenPad](checkstyle-ParenPadCheck).

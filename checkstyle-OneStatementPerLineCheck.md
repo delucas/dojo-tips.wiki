@@ -1,88 +1,53 @@
-Si te apareció este error, significa que escribiste más de una sentencia de Java en la misma línea.
+Escribiste dos o más instrucciones en la misma línea. En este proyecto, cada instrucción va en su propia línea.
 
-Aunque Java permite hacerlo en muchos casos, escribir una sola sentencia por línea hace que el código sea mucho más fácil de leer, depurar y modificar. Además, cuando usás herramientas como Git, los cambios son más claros porque cada línea representa una única acción.
-
-## 🔍 ¿Qué es una "sentencia"?
-Una sentencia es una instrucción completa de Java. Generalmente termina con un punto y coma (;). Por ejemplo, estas son dos sentencias distintas:
+## ¿Qué hice mal?
+Una instrucción (o *sentencia*) es una orden completa de Java, y casi siempre termina con punto y coma: `int x = 10;`, `contador++;`, `System.out.println(x);`. Java te deja escribir varias en la misma línea, pero en este proyecto cada una tiene que ir en una línea distinta.
 
 ```java
-int x = 10;
-int y = 20;
+// Incorrecto: dos instrucciones en la misma línea
+String nombre = "Ana"; System.out.println(nombre);
 ```
 
-Si las escribís en la misma línea, Checkstyle marcará un error:
-
 ```java
-int x = 10; int y = 20; // ❌
-```
-
-## 💥 ¿Qué hice mal?
-El error aparece cuando colocás dos o más sentencias en una misma línea. Por ejemplo:
-
-```java
-contador++; total += contador; // ❌
-```
-
-o también:
-
-```java
-String nombre = "Ana"; System.out.println(nombre); // ❌
-```
-
-En cambio, estas versiones están bien:
-
-```java
-contador++;
-total += contador;
+// Correcto: una instrucción por línea
 String nombre = "Ana";
 System.out.println(nombre);
 ```
 
-## 🧠 ¿Por qué existe esta regla?
-Cuando cada sentencia ocupa su propia línea:
-- el código es más fácil de leer
-- resulta más sencillo encontrar errores
-- los cambios en Git son más claros
-- agregar, eliminar o comentar una instrucción no afecta a las demás
+## ¿Por qué importa?
+Leemos el código de arriba hacia abajo, una línea a la vez. Si en una línea hay varias instrucciones, es fácil leer la primera y pasar por alto las demás.
 
-Aunque ahorrar líneas pueda parecer una buena idea, normalmente termina perjudicando la legibilidad.
+También importa cuando algo falla. Si el programa da un error en "la línea 12" y en esa línea hay tres instrucciones, no sabés cuál de las tres fue. Lo mismo pasa con el depurador: avanza línea por línea, así que no podés frenar entre dos instrucciones que están juntas.
 
-## ✅ ¿Cómo evito este error?
-La solución consiste simplemente en escribir cada sentencia en una línea distinta. En lugar de esto:
+## Cómo corregirlo
+1. Buscá la línea que marca el error.
+2. Después de cada punto y coma, pasá lo que sigue a una línea nueva.
 
+## Más ejemplos
 ```java
-abrirArchivo(); leerDatos(); cerrarArchivo(); // ❌
+// Incorrecto
+contador++; total += contador;
 ```
 
-hacé esto:
+```java
+// Correcto
+contador++;
+total += contador;
+```
 
 ```java
+// Incorrecto
+abrirArchivo(); leerDatos(); cerrarArchivo();
+```
+
+```java
+// Correcto
 abrirArchivo();
 leerDatos();
 cerrarArchivo();
 ```
 
-Si usás Eclipse, al formatear el código muchas veces este tipo de problemas se corrigen automáticamente.
-
-## 👍 Buenos ejemplos
-
-```java
-int suma = a + b;
-System.out.println(suma);
-lista.add("Ana");
-lista.add("Luis");
-lista.add("María");
-if (edad >= 18) {
-    habilitado = true;
-}
-```
-
-## 👎 Malos ejemplos
-
-```java
-int x = 5; int y = 10; // ❌
-procesar(); guardar(); notificar(); // ❌
-String nombre = "Juan"; System.out.println(nombre); // ❌
-```
-
-> **Nota:** Esta regla se refiere a las sentencias terminadas con `;`. No significa que todas las estructuras deban ocupar una sola línea. Por ejemplo, un `if` con su bloque o un `for` correctamente formateado no generan este error por sí mismos; lo que se controla es que no haya varias sentencias independientes compartiendo la misma línea.
+## Para tener en cuenta
+- Los punto y coma dentro de un `for` no cuentan: `for (int i = 0; i < 10; i++)` es una sola instrucción y está bien.
+- Declarar varias variables separadas por comas (`int x, y;`) es otra regla: [MultipleVariableDeclarations](checkstyle-MultipleVariableDeclarationsCheck).
+- Un `if` con su cuerpo en la misma línea (`if (x > 0) contar();`) también es un problema, pero lo marca otra regla: [NeedBraces](checkstyle-NeedBracesCheck).

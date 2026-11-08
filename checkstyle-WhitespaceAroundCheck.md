@@ -1,61 +1,89 @@
-Si te apareció este error, significa que falta (o sobra) un espacio en blanco alrededor de algún operador o símbolo en tu código.
+Falta un espacio antes o después de un operador (`=`, `+`, `==`, `&&`, ...), de una llave `{ }` o de una palabra clave como `if`. En este proyecto, esos elementos van rodeados de espacios.
 
-Los espacios en blanco no solo mejoran la apariencia del código, sino que facilitan la lectura y comprensión rápida. Cuando todo está pegado, el código se ve apretado y cuesta entender qué parte es qué. Por eso, las reglas de estilo exigen espacios en ciertos lugares clave, para que el código tenga una estructura visual clara.
+## ¿Qué hice mal?
+Un operador une dos partes de una expresión: en `a + b`, el `+` une `a` y `b`. Para que se lea con claridad, el operador tiene que tener un espacio de cada lado. Lo mismo pasa con las llaves que abren y cierran bloques.
 
-## 🔍 ¿Qué es el espacio en blanco "alrededor"?
-Son los espacios que deben haber antes y después de operadores como =, +, -, ==, &&, ||, y símbolos como , (coma), ; (punto y coma), entre otros.
-
-Por ejemplo, el espacio alrededor del operador + es este:
 ```java
-int suma = a + b;  // espacios antes y después del '+'
-```
-
-## 💥 ¿Qué hice mal?
-Este error aparece cuando escribís algo así:
-```java
-int suma=a+b;       // ❌ sin espacios alrededor de '=' y '+'
-if(a==b){          // ❌ sin espacios alrededor de '=='
-  System.out.println("Iguales");
+// Incorrecto: todo pegado
+int suma=a+b;
+if (a==b){
+    System.out.println("Iguales");
 }
 ```
 
-✔️ En cambio, lo correcto es:
 ```java
+// Correcto: espacios alrededor de =, +, == y antes de {
 int suma = a + b;
 if (a == b) {
-  System.out.println("Iguales");
+    System.out.println("Iguales");
 }
 ```
 
-## 🧠 ¿Dónde se aplican estas reglas?
-- Operadores aritméticos: +, -, *, /, %
-- Operadores de asignación: =, +=, -=, etc.
-- Operadores lógicos y relacionales: ==, !=, <, >, <=, >=, &&, ||
-- Después de comas , en listas de parámetros o variables
-- Después de punto y coma ; en ciertas configuraciones
-- Alrededor de operadores ternarios ? y :
+## ¿Por qué importa?
+Cuando todo está pegado, cuesta distinguir qué es una variable y qué es un operador. Compará `if(x!=y&&y>0){` con `if (x != y && y > 0) {`: es la misma condición, pero en la segunda ves de inmediato que son dos comparaciones unidas por un `&&`.
 
-## ✅ ¿Cómo evito este error?
-- Poné siempre un espacio antes y después de los operadores y símbolos mencionados.
-- No pongas espacios innecesarios dentro de los paréntesis o entre palabras que no lo requieran.
-- Usá el formateador automático del IDE, que suele corregir estos espacios.
+Esto se vuelve importante cuando buscás un error: si la condición se lee fácil, es más fácil darte cuenta de que pusiste `>` donde iba `>=`.
 
-## 👍 Buenos ejemplos:
+## Cómo corregirlo
+Dejá un espacio antes y después de:
+- los operadores de **asignación**: `=`, `+=`, `-=`, ...
+- los operadores **aritméticos**: `+`, `-`, `*`, `/`, `%`
+- los operadores de **comparación** y **lógicos**: `==`, `!=`, `<`, `>`, `<=`, `>=`, `&&`, `||`
+- el operador ternario: `? :`
+- las llaves `{` y `}` de los bloques: `) {`, `} else {`
+- palabras clave como `if`, `for`, `while`, `else`, `try`, `catch`
+
+El formateador del IDE (en Eclipse, *Ctrl+Shift+F*) agrega estos espacios solo.
+
+## Más ejemplos
+Una condición compuesta:
+
 ```java
-int resultado = a + b;
-if (x != y && y > 0) {
-    System.out.println("Condición cumplida");
-}
-lista.add(valor1, valor2);
-```
-
-## 👎 Malos ejemplos:
-```java
-int resultado=a+b;
+// Incorrecto
 if(x!=y&&y>0){
-    System.out.println("Condición cumplida");
+    procesar();
 }
-lista.add(valor1,valor2);
 ```
 
-💡 Tip: Estos detalles de espacios parecen mínimos, pero hacen que el código sea mucho más legible y profesional.
+```java
+// Correcto
+if (x != y && y > 0) {
+    procesar();
+}
+```
+
+Un `else`:
+
+```java
+// Incorrecto
+if (aprobado) {
+    felicitar();
+}else{
+    alentar();
+}
+```
+
+```java
+// Correcto
+if (aprobado) {
+    felicitar();
+} else {
+    alentar();
+}
+```
+
+Un operador ternario:
+
+```java
+// Incorrecto
+String estado = (nota>=4)?"Aprobado":"Desaprobado";
+```
+
+```java
+// Correcto
+String estado = (nota >= 4) ? "Aprobado" : "Desaprobado";
+```
+
+## Para tener en cuenta
+- Los operadores de un solo lado, como `i++`, `!activo` o `-x`, van **pegados** a su variable, sin espacio.
+- El espacio después de las comas lo controla [WhitespaceAfter](checkstyle-WhitespaceAfterCheck).

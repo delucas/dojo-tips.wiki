@@ -1,65 +1,61 @@
-Si te apareció este error, significa que alguno de los parámetros de un método no cumple con el estilo de nombres permitido por Checkstyle.
+El nombre de un parámetro de un método no respeta el formato del proyecto. Los parámetros se escriben en *lowerCamelCase*: empiezan con minúscula, no llevan guiones bajos, y cada palabra nueva empieza con mayúscula (`saldoActual`).
 
-Este tipo de regla existe para mantener un código coherente y fácil de leer: cuando todos usamos el mismo estilo para los nombres, entender un método se vuelve mucho más rápido y menos propenso a confusiones.
-
-## 🔍 ¿Qué es “Parameter Name”?
-
-Es la regla que valida que los parámetros de los métodos usen nombres adecuados y sigan las convenciones establecidas (generalmente lowerCamelCase).
-
-Ejemplos de parámetros válidos:
+## ¿Qué hice mal?
+Los parámetros son las variables que un método recibe entre paréntesis: en `registrar(String nombre, int edad)`, los parámetros son `nombre` y `edad`. Su nombre sigue las mismas reglas que cualquier otra variable.
 
 ```java
-void procesarDatos(int cantidad, String nombre);
-void mover(int deltaX, int deltaY);
+// Incorrecto: empiezan con mayúscula
+public void registrar(String Nombre, int Edad) {
+    // ...
+}
 ```
-
-Ejemplos de parámetros inválidos:
 
 ```java
-void procesarDatos(int Cantidad);  // ❌ empieza con mayúscula
-void mover(int delta-x);           // ❌ contiene caracteres no permitidos
-void calcular(int A, int b_1);     // ❌ no respeta el formato camelCase
+// Correcto
+public void registrar(String nombre, int edad) {
+    // ...
+}
 ```
 
-## 💥 ¿Qué hice mal?
-Este error aparece cuando un parámetro:
-- No está en camelCase
-- Empieza con mayúscula
-- Tiene guiones, subrayados, o caracteres no permitidos
-- Es demasiado genérico o poco descriptivo (según la configuración)
+## ¿Por qué importa?
+En Java, la forma de escribir un nombre te dice qué es: si empieza con mayúscula es una clase (`String`), si empieza con minúscula es una variable (`nombre`). En `String Nombre`, las dos palabras parecen clases, y quien lee tiene que detenerse a pensar cuál es cuál.
 
-Ejemplo típico:
+Además, los parámetros son lo primero que alguien lee para entender qué hace un método. Un buen nombre (`saldoActual`, `monto`) explica el método sin necesidad de leer su cuerpo.
+
+## Cómo corregirlo
+1. Pasá la primera letra a minúscula.
+2. Si el nombre tiene varias palabras, juntalas y poné en mayúscula la primera letra de cada palabra a partir de la segunda: `saldo_actual` pasa a `saldoActual`.
+3. Usá la opción de renombrar del IDE (en Eclipse, *Alt+Shift+R* sobre el nombre), así se actualizan todos los usos del parámetro dentro del método.
+
+## Más ejemplos
 ```java
-void sumar(int A, int b_value) {}  // ❌ ambos parámetros están mal nombrados
+// Incorrecto: guiones bajos
+public void actualizarSaldo(double saldo_actual, double monto_) {
+    // ...
+}
 ```
-
-✔️ La versión correcta sería:
 
 ```java
-void sumar(int a, int bValue) {}
+// Correcto
+public void actualizarSaldo(double saldoActual, double monto) {
+    // ...
+}
 ```
 
-## ✅ ¿Cómo evito este error?
-- Usá siempre lowerCamelCase para los parámetros (ej: cantidadMaxima, nombreAlumno).
-- No uses abreviaturas crípticas (ej: x1, prm, vl).
-- Nunca empieces con mayúsculas.
-- Evitá guiones bajos o caracteres especiales.
-- Usá nombres descriptivos: los parámetros cuentan parte de la historia del método.
-
-## 👍 Buenos ejemplos:
 ```java
-void registrarUsuario(String nombre, int edad) {}
-
-void actualizarSaldo(double saldoActual, double monto) {}
-
-void moverPunto(int deltaX, int deltaY) {}
+// Incorrecto: mayúscula y nombres que no dicen nada
+public void moverPunto(int D, int dx1_) {
+    // ...
+}
 ```
 
-## 👎 Malos ejemplos:
 ```java
-void registrarUsuario(String Nombre, int Edad) {} // ❌ empiezan con mayúscula
-
-void actualizarSaldo(double saldo_actual, double monto_) {} // ❌ underscores
-
-void moverPunto(int dx1_, int D) {} // ❌ poco descriptivo + formato incorrecto
+// Correcto
+public void moverPunto(int distancia, int desplazamientoX) {
+    // ...
+}
 ```
+
+## Para tener en cuenta
+- Un parámetro de una sola letra, como `a` o `x`, está permitido. Pero si tiene dos o más caracteres, el segundo no puede ser mayúscula: `xInicial` da error. Y aunque una sola letra no se marque, un nombre descriptivo casi siempre es mejor.
+- Si el nombre tiene una sigla (`ID`, `URL`), ver [AbbreviationAsWordInName](checkstyle-AbbreviationAsWordInNameCheck).

@@ -1,78 +1,71 @@
-Si te apareció este error, significa que en una misma línea de código declaraste varias variables.
+Declaraste varias variables en una misma instrucción, separadas por comas (`int x, y;`). En este proyecto, cada variable se declara por separado, en su propia línea.
 
-Aunque Java lo permite, es una mala práctica porque hace que el código sea menos legible, más difícil de mantener y propenso a errores.
-
-## 🔍 ¿Qué es una declaración múltiple de variables?
-
-Es cuando escribís varias variables en una sola línea:
+## ¿Qué hice mal?
+Java te permite declarar varias variables del mismo tipo de una sola vez, separándolas con comas. En este proyecto eso no está permitido: cada variable lleva su propia declaración, con su tipo, en una línea aparte.
 
 ```java
-int x = 0, y = 1, z = 2;
+// Incorrecto: tres variables en una sola declaración
+int minimo = 0, maximo = 10, paso = 1;
 ```
 
-Aunque funciona, Checkstyle lo marca porque cada variable debería declararse en su propia línea. Así, el código queda más claro y más fácil de leer.
-
-✔️ Forma correcta:
 ```java
-int x = 0;
-int y = 1;
-int z = 2;
+// Correcto: una declaración por variable
+int minimo = 0;
+int maximo = 10;
+int paso = 1;
 ```
 
-## 💥 ¿Qué hice mal?
-Este error suele aparecer cuando:
-- Querés ahorrar espacio y escribís varias variables separadas por comas.
-- Copiás código de ejemplos antiguos o de otros lenguajes.
-- Usás variables temporales y pensás que juntarlas en una sola línea es más prolijo (spoiler: no lo es).
+## ¿Por qué importa?
+Las declaraciones múltiples son una trampa clásica. Mirá esta línea:
 
-## ✅ ¿Cómo evito este error?
-- Una variable, una línea.
-- Siempre declarala por separado.
-- Inicializá en el momento de declarar, así evitás variables que queden sin valor.
-- Evitá “listas de variables” en la misma línea, aunque tengan el mismo tipo.
-
-✔️ Correcto:
 ```java
+// Incorrecto
+int[] notas, promedio;
+```
+
+¿`promedio` es un `int` o un arreglo? Es un arreglo, igual que `notas`. Pero con `int notas[], promedio;` sería un `int`. Y con `String nombre, apellido = "López";`, solo `apellido` tiene valor inicial, aunque a simple vista parezca que los dos lo tienen. Con una variable por línea, estas dudas no existen: el tipo y el valor de cada una están a la vista.
+
+Además, es más fácil de modificar: si querés borrar, comentar o cambiar el tipo de una variable, tocás solo su línea.
+
+## Cómo corregirlo
+1. Buscá la declaración con comas.
+2. Separala en tantas líneas como variables tenga.
+3. Repetí el tipo en cada línea y, si corresponde, el valor inicial.
+
+## Más ejemplos
+Con valores iniciales:
+
+```java
+// Incorrecto
+String nombre = "Ana", apellido = "López";
+```
+
+```java
+// Correcto
 String nombre = "Ana";
 String apellido = "López";
-int edad = 25;
 ```
 
-❌ Incorrecto:
+En los atributos de una clase:
+
 ```java
-String nombre = "Ana", apellido = "López";
-int edad = 25, altura = 170;
+// Incorrecto
+public class Persona {
+    private String nombre, apellido;
+    private int edad, altura;
+}
 ```
 
-## 👍 Buenos ejemplos:
 ```java
+// Correcto
 public class Persona {
     private String nombre;
     private String apellido;
     private int edad;
-
-    public Persona() {
-        nombre = "Ana";
-        apellido = "López";
-        edad = 25;
-    }
+    private int altura;
 }
 ```
 
-## 👎 Malos ejemplos:
-```java
-public class Persona {
-    private String nombre, apellido; // ❌ múltiples variables en la misma línea
-    private int edad, altura;        // ❌ mal declarado también
-
-    public Persona() {
-        nombre = "Ana";
-        apellido = "López";
-        edad = 25;
-        altura = 170;
-    }
-}
-```
-
-💡 Tip final:
-Declarar variables de a una línea hace que el código sea más claro, más fácil de mantener y más compatible con estándares de estilo. Checkstyle asegura que mantengas esta disciplina.
+## Para tener en cuenta
+- También se marca si escribís dos declaraciones completas en la misma línea: `int x = 0; int y = 1;`. Ver [OneStatementPerLine](checkstyle-OneStatementPerLineCheck).
+- Para los arreglos, el `[]` va pegado al tipo (`int[] notas`), no al nombre. Ver [ArrayTypeStyle](checkstyle-ArrayTypeStyleCheck).

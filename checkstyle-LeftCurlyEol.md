@@ -1,82 +1,81 @@
-Si te apareció este error, significa que la llave de apertura `{` no está en el lugar correcto según las reglas de estilo configuradas en tu proyecto.
+Pusiste la llave de apertura `{` en una línea aparte. En este proyecto, la llave que abre un bloque va al final de la misma línea que la declaración (de la clase, del método, del `if`, del `for`, etc.).
 
-En particular, esta regla controla que la llave esté en la misma línea (end of line, EOL) que la declaración del bloque (clase, método, if, etc.), y no en la línea siguiente.
+## ¿Qué hice mal?
+Un bloque es todo lo que va entre `{` y `}`: el cuerpo de una clase, de un método o de un `if`. La llave que lo abre tiene que quedar pegada a lo que lo declara, al final de esa línea ("EOL" viene de *end of line*), y no sola en la línea de abajo.
 
-## 🔍 ¿Qué es una llave mal ubicada?
-Es cuando escribís el bloque con la llave de apertura en una línea separada:
-
-❌ Incorrecto:
 ```java
+// Incorrecto: la llave quedó sola en la línea siguiente
 public class Persona
 {
     private String nombre;
 }
 ```
 
-✔️ Correcto (llave en la misma línea):
 ```java
+// Correcto: la llave va al final de la línea de la declaración
 public class Persona {
     private String nombre;
 }
 ```
 
-## 💥 ¿Qué hice mal?
-Este error suele aparecer cuando:
-- Usás el estilo “Allman” (llaves en la línea de abajo), en lugar de “K&R” o “Java style”.
-- Copiás código de otra fuente con distinta convención.
-- Escribís rápido y bajás la llave por costumbre.
+## ¿Por qué importa?
+Las dos formas compilan igual: esto es una cuestión de estilo, no de funcionamiento. Pero en Java la convención es casi universal: la enorme mayoría del código que vas a leer (el de la biblioteca estándar, el de los ejemplos, el de tus compañeros) pone la llave al final de la línea. Si escribís igual que el resto, tu código se lee sin fricción.
 
-## ✅ ¿Cómo evito este error?
-- Poné siempre la llave de apertura { al final de la misma línea de la declaración de clase, método o estructura de control.
-- Dejá un espacio antes de la llave, para que quede más legible.
+Poner la llave abajo es lo habitual en otros lenguajes, como C#. Si venís de ahí, o copiaste código de otra fuente, es muy probable que este sea el origen del error.
 
-✔️ Correcto:
+## Cómo corregirlo
+1. Buscá la línea que tiene la `{` sola.
+2. Subila al final de la línea anterior, dejando un espacio antes: `public void saludar() {`.
+3. Revisá el resto del archivo: si el error aparece una vez, suele aparecer en todos los bloques.
+
+El formateador del IDE (en Eclipse, *Ctrl+Shift+F*) lo hace solo para todo el archivo.
+
+## Más ejemplos
+En un método y un `if`:
+
 ```java
-if (condicion) {
-    ejecutar();
-}
-```
-
-❌ Incorrecto:
-```java
-if (condicion)
+// Incorrecto
+public int sumar(int a, int b)
 {
-    ejecutar();
-}
-```
-
-## 👍 Buenos ejemplos:
-```java
-public class Calculadora {
-
-    public int sumar(int a, int b) {
-        if (a > 0 && b > 0) {
-            return a + b;
-        } else {
-            return 0;
-        }
-    }
-}
-```
-
-## 👎 Malos ejemplos:
-```java
-public class Calculadora
-{
-
-    public int sumar(int a, int b)
+    if (a > 0 && b > 0)
     {
-        if (a > 0 && b > 0)
-        {
-            return a + b;
-        }
-        else
-        {
-            return 0;
-        }
+        return a + b;
     }
+    return 0;
 }
 ```
 
-💡 Tip final:
-Este error no cambia el funcionamiento del programa, pero tener un estilo consistente de llaves hace que tu código sea más legible y uniforme. Checkstyle se asegura de que uses el estándar correcto para tu equipo de trabajo.
+```java
+// Correcto
+public int sumar(int a, int b) {
+    if (a > 0 && b > 0) {
+        return a + b;
+    }
+    return 0;
+}
+```
+
+En un `if` con `else`, cada llave de apertura va al final de su línea:
+
+```java
+// Incorrecto
+if (saldo >= monto)
+{
+    extraer(monto);
+} else
+{
+    rechazar();
+}
+```
+
+```java
+// Correcto
+if (saldo >= monto) {
+    extraer(monto);
+} else {
+    rechazar();
+}
+```
+
+## Para tener en cuenta
+- La llave de cierre `}` tiene sus propias reglas: ver [RightCurlyAlone](checkstyle-RightCurlyAlone) y [RightCurlySame](checkstyle-RightCurlySame).

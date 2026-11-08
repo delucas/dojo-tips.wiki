@@ -1,54 +1,56 @@
-Si te apareció este error, significa que el nombre de un atributo (miembro de clase) no sigue las reglas de estilo definidas para el proyecto.
+El nombre de un atributo de tu clase no respeta el formato del proyecto. Los atributos se escriben en *lowerCamelCase*: empiezan con minúscula, no llevan guiones bajos, y cada palabra nueva empieza con mayúscula (`cantidadDeHijos`).
 
-Usar nombres claros y consistentes para los miembros de una clase ayuda a que el código sea más legible, fácil de mantener, y evite confusiones con variables locales, parámetros o constantes. Además, si todos seguimos las mismas reglas se puede mantener el código limpio.
+## ¿Qué hice mal?
+Un atributo (también llamado *campo* o *miembro*) es una variable que se declara dentro de la clase pero fuera de los métodos, y guarda el estado de cada objeto. Por ejemplo, `nombre` y `edad` en una clase `Persona`. Su nombre tiene que estar en lowerCamelCase.
 
-## 🔍 ¿Qué es un "miembro" de clase?
-Es un atributo o campo declarado dentro de una clase, fuera de los métodos. Por ejemplo:
 ```java
+// Incorrecto: empieza con mayúscula, usa guion bajo, está todo en mayúsculas
 public class Persona {
-  private String nombre; // ← miembro de clase
-  private int edad;      // ← miembro de clase
+    private String Nombre;
+    private int edad_usuario;
+    private boolean ACTIVO;
 }
 ```
 
-## 💥 ¿Qué hice mal?
-Este error aparece cuando el nombre del atributo no sigue el formato esperado. Por lo general, la convención estándar es:
-- Debe comenzar con minúscula.
-- No debe contener guiones bajos.
-- No debe estar completamente en mayúsculas (a menos que sea una constante).
-- Debe usar camelCase (primera palabra en minúscula, las siguientes con mayúscula).
-
-Por ejemplo:
 ```java
-private String Nombre;     // ❌ empieza con mayúscula
-private int edad_usuario;  // ❌ contiene guión bajo
-private int X;             // ❌ solo una letra mayúscula
+// Correcto
+public class Persona {
+    private String nombre;
+    private int edadUsuario;
+    private boolean activo;
+}
 ```
 
-✔️ En cambio, estos nombres son correctos:
-```java
-private String nombre;
-private int edadUsuario;
-```
+## ¿Por qué importa?
+En Java, la forma de escribir un nombre te dice qué tipo de cosa es, antes de leer nada más:
+- `Persona` (empieza con mayúscula) es una **clase**.
+- `nombre` (empieza con minúscula) es una **variable o atributo**.
+- `MAXIMO_ALUMNOS` (todo en mayúsculas) es una **constante**.
 
-## ✅ ¿Cómo evito este error?
-- Usá nombres de atributos que empiecen con minúscula.
-- No uses guiones bajos ni mayúsculas completas (salvo para constantes).
-- Elegí nombres descriptivos que indiquen claramente qué almacena el atributo.
-- Si usás constantes (static final), seguí la convención de MAYÚSCULAS_CON_GUIONES.
+Si un atributo se llama `Nombre`, cualquiera que lea `Nombre.length()` va a pensar que es una clase. Respetar el formato evita esas confusiones, y además es lo que espera cualquier persona que programe en Java.
 
-## 👍 Buenos ejemplos:
-```java
-private String direccion;
-private int cantidadDeHijos;
-private boolean estaActivo;
-```
+## Cómo corregirlo
+1. Pasá la primera letra a minúscula.
+2. Si el nombre tiene varias palabras, juntalas y poné en mayúscula la primera letra de cada palabra a partir de la segunda: `edad_usuario` pasa a `edadUsuario`.
+3. Usá la opción de renombrar del IDE (en Eclipse, *Alt+Shift+R* sobre el nombre), así se actualizan todos los lugares donde se usa el atributo.
 
-## 👎 Malos ejemplos:
+## Más ejemplos
 ```java
+// Incorrecto
 private String Direccion;
 private int cantidad_de_hijos;
-private boolean ACTIVO;
+private double SALDO;
 ```
 
-💡 Tip: La diferencia entre atributos, variables locales y constantes puede parecer sutil, pero respetar el estilo ayuda a distinguirlos de un vistazo.
+```java
+// Correcto
+private String direccion;
+private int cantidadDeHijos;
+private double saldo;
+```
+
+## Para tener en cuenta
+- Las **constantes** (`static final`) son la excepción: van en mayúsculas con guiones bajos, como `MAXIMO_ALUMNOS`. Por eso `ACTIVO` es un error si es un atributo común, pero estaría bien en una constante.
+- Elegí nombres que digan qué guarda el atributo: `cantidadDeHijos` se entiende solo; `cdh` no.
+- El nombre tiene que tener al menos dos caracteres, y el segundo no puede ser mayúscula. Por eso `x` y `eMail` dan error; usá `coordenadaX` o `email`.
+- Si el nombre tiene una sigla (`ID`, `URL`), ver [AbbreviationAsWordInName](checkstyle-AbbreviationAsWordInNameCheck).

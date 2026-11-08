@@ -1,71 +1,69 @@
-Si te apareció este error, significa que estás usando imports con asterisco (como `import java.util.*;`), y Checkstyle te pide que importes solo las clases que realmente usás.
+Usaste un `import` con asterisco, como `import java.util.*;`. En este proyecto, cada clase que usás se importa por su nombre: `import java.util.List;`.
 
-Aunque parezca una comodidad inofensiva, evitar los imports con `*` mejora bastante la claridad del código y evita problemas futuros con clases que tengan el mismo nombre en distintos paquetes.
-
-## 🔍 ¿Qué es “Avoid Star Import”?
-
-Es la regla que prohíbe este tipo de importación:
+## ¿Qué hice mal?
+El asterisco en un `import` quiere decir "traé todas las clases de este paquete". Es cómodo, pero en este proyecto se pide importar una por una solo las clases que realmente usás.
 
 ```java
+// Incorrecto: importa todo el paquete java.util
 import java.util.*;
+
+public class Agenda {
+    private List<String> contactos = new ArrayList<>();
+}
 ```
 
-Los imports con `*` incluyen todas las clases del paquete, incluso las que no necesitás. Esto puede generar ambigüedades, dificulta la lectura, y oculta dependencias reales del código.
-
-En cambio, se recomienda importar solo las clases necesarias:
-
 ```java
-import java.util.List;
-import java.util.Map;
-```
-
-## 💥 ¿Qué hice mal?
-
-Este error aparece cuando escribís un import con asterisco. Por ejemplo:
-
-```java
-import java.util.*;  // ❌ import con '*'
-import com.miapp.modelo.*; // ❌ import con '*'
-```
-
-✔️ En cambio, estos imports son correctos:
-
-```java
-import java.util.List;
-import com.miapp.modelo.Usuario;
-import com.miapp.modelo.Orden;
-```
-
-## ✅ ¿Cómo evito este error?
-- Importá solamente las clases que realmente usás.
-- Si usás muchas clases del mismo paquete, importalas una por una igual — Checkstyle prefiere eso antes que un `*`.
-- Configurá tu IDE para que nunca reemplace los imports por `*`.
-
-### ¿Cómo configurarlo?
-
-Eclipse:
-Preferences → Java → Code Style → Organize Imports →
-"Number of imports needed for ."* → ponelo en un valor muy alto (por ejemplo, 999).
-
-IntelliJ IDEA:
-Settings → Editor → Code Style → Java → Imports →
-"Class count to use import with '*'" → ponelo en 999.
-
-## 👍 Buenos ejemplos:
-```java
-import java.util.List;
+// Correcto: importa solo lo que usa
 import java.util.ArrayList;
+import java.util.List;
 
-public class Ejemplo {
-  private List<String> nombres = new ArrayList<>();
+public class Agenda {
+    private List<String> contactos = new ArrayList<>();
 }
 ```
 
-## 👎 Malos ejemplos:
+## ¿Por qué importa?
+Los `import` son como la lista de ingredientes de una clase: con mirarlos, sabés de qué depende. Con `import java.util.*;` esa lista desaparece, y para saber qué se usa tenés que leer todo el archivo.
+
+También hay un problema real: dos paquetes pueden tener clases con el mismo nombre. `java.util` y `java.awt` tienen las dos una clase `List`. Si importás los dos paquetes con `*`, Java no sabe cuál querés y el código deja de compilar, a veces sin que hayas tocado nada (por ejemplo, porque una biblioteca agregó una clase nueva).
+
+## Cómo corregirlo
+La forma más rápida es dejar que el IDE lo haga: en Eclipse, presioná *Ctrl+Shift+O* (*Organize Imports*). Reemplaza el `*` por los imports exactos que tu clase usa.
+
+Si lo hacés a mano:
+1. Borrá la línea con el `*`.
+2. Mirá qué clases de ese paquete usa tu código.
+3. Agregá un `import` por cada una.
+
+## Más ejemplos
+Con paquetes propios:
+
 ```java
-import java.util.*; // ❌ oculta qué clases se usan realmente
-
-public class Ejemplo {
-  private List<String> nombres = new ArrayList<>();
-}
+// Incorrecto
+import com.miapp.modelo.*;
 ```
+
+```java
+// Correcto
+import com.miapp.modelo.Orden;
+import com.miapp.modelo.Usuario;
+```
+
+Con imports estáticos:
+
+```java
+// Incorrecto
+import static java.lang.Math.*;
+```
+
+```java
+// Correcto
+import static java.lang.Math.max;
+import static java.lang.Math.sqrt;
+```
+
+## Para tener en cuenta
+- Algunos IDE reemplazan solos varios imports por un `*` cuando son muchos del mismo paquete. Para evitarlo:
+  - En Eclipse: *Window > Preferences > Java > Code Style > Organize Imports*, y poné un número alto (por ejemplo, 999) en *Number of imports needed for .\** y en *Number of static imports needed for .\**.
+  - En IntelliJ IDEA: *Settings > Editor > Code Style > Java > Imports*, y poné 999 en *Class count to use import with '\*'* y en *Names count to use static import with '\*'*.
+- No hace falta importar las clases de `java.lang` (como `String` o `Math`): están siempre disponibles.

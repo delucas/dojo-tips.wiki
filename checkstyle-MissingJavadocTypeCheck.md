@@ -1,78 +1,78 @@
-Si te apareció este error, significa que a tu clase, interfaz o enum le falta la documentación Javadoc obligatoria al principio del archivo.
+A tu clase (o interfaz, o `enum`) le falta el comentario Javadoc que explica para qué sirve. En este proyecto, cada clase pública (o protegida) tiene que estar documentada.
 
-Agregar comentarios Javadoc no es solo una formalidad. Es una forma de contarle a otras personas (y a vos mismo en el futuro) para qué sirve una clase, qué responsabilidades tiene, y cómo debería usarse. También permite generar documentación automática y mejora la experiencia en editores de código que muestran esa información al pasar el cursor. En proyectos colaborativos, esto es fundamental para mantener el código claro y entendible.
-
-## 🔍 ¿Qué es un comentario Javadoc?
-Es un bloque de comentario especial que comienza con /** y suele incluir una descripción del elemento que documenta. Por ejemplo:
+## ¿Qué hice mal?
+Un comentario Javadoc es un comentario especial que empieza con `/**` (dos asteriscos) y va justo antes de lo que documenta. Arriba de cada clase pública o protegida tiene que haber uno que explique, en una o dos oraciones, qué representa esa clase.
 
 ```java
+// Incorrecto: la clase no tiene Javadoc
+public class Usuario {
+    // ...
+}
+```
+
+```java
+// Correcto
 /**
- * Representa un usuario dentro del sistema.
- * Contiene información personal y métodos de autenticación.
+ * Representa a una persona registrada en el sistema, con sus datos de acceso.
  */
 public class Usuario {
-  // ...
+    // ...
 }
 ```
 
-💥 ¿Qué hice mal?
-Este error aparece cuando no hay ningún comentario Javadoc al inicio de una clase pública (o de una interfaz, enum o anotación). Por ejemplo:
+## ¿Por qué importa?
+El nombre de una clase dice mucho, pero no todo. `Usuario` podría ser cualquier cosa: ¿alguien que se registró?, ¿una cuenta de administrador?, ¿una fila de la base de datos? Una oración de documentación responde esa pregunta antes de que alguien tenga que leer todo el código.
+
+Además, el Javadoc no es un comentario más: el IDE lo muestra cuando pasás el mouse por encima del nombre de la clase, y con él se genera la documentación oficial del proyecto (así está hecha la documentación de Java que consultás en internet).
+
+## Cómo corregirlo
+1. Ubicate en la línea anterior a `public class ...`.
+2. Escribí `/**` y presioná Enter: Eclipse arma la estructura del comentario.
+3. Escribí una oración que diga qué representa la clase o cuál es su responsabilidad. Terminala con punto.
+
+No hace falta que sea largo: una oración clara alcanza.
+
+## Más ejemplos
+Un `enum`:
 
 ```java
-public class Usuario {
-  // ❌ Falta el comentario Javadoc arriba de la clase
+// Incorrecto
+public enum EstadoReserva {
+    PENDIENTE, CONFIRMADA, CANCELADA
 }
 ```
 
-✔️ En cambio, este código es correcto:
-
 ```java
+// Correcto
 /**
- * Clase que modela un usuario registrado en la aplicación.
+ * Estados por los que puede pasar una reserva desde que se crea.
  */
-public class Usuario {
-  // ✅ Con Javadoc
+public enum EstadoReserva {
+    PENDIENTE, CONFIRMADA, CANCELADA
 }
 ```
 
-## 🧠 ¿Y si mi clase es solo para pruebas o es muy simple?
-Depende de la configuración del proyecto. En muchos casos, las clases de prueba (como UsuarioTest) están excluidas de esta regla. Pero si no es así, igual conviene dejar un breve comentario explicando su propósito, por mínimo que sea.
+Un comentario común no cuenta como Javadoc:
 
 ```java
-/**
- * Prueba unitaria para la clase Usuario.
- */
-public class UsuarioTest {
-  // ...
-}
-```
-
-## ✅ ¿Cómo evito este error?
-Agregá un comentario Javadoc justo antes de la definición de la clase (o interfaz, enum, etc.), explicando brevemente qué hace. No hace falta que sea muy largo, pero sí debe ser claro.
-
-## 👍 Buenos ejemplos:
-
-```java
-/**
- * Controlador principal del sistema de reservas.
- */
-public class ReservasController {}
-```
-
-```java
-/**
- * Enum que representa los estados posibles de una reserva.
- */
-public enum EstadoReserva {}
-```
-
-## 👎 Malos ejemplos:
-```java
-public class Servicio {}  // ❌ Sin Javadoc
-```
-
-```java
-// Solo un comentario común, no Javadoc:
+// Incorrecto: es un comentario con //, no con /**
 // Clase de servicios generales
-public class Servicio {}  // ❌ Incorrecto
+public class Servicio {
+    // ...
+}
 ```
+
+```java
+// Correcto
+/**
+ * Agrupa las operaciones de alta, baja y consulta de clientes.
+ */
+public class Servicio {
+    // ...
+}
+```
+
+## Para tener en cuenta
+- Evitá el Javadoc que repite el nombre: `/** Clase Usuario. */` no le dice nada nuevo a nadie. Contá qué hace o qué representa.
+- Según la configuración del proyecto, algunas clases (por ejemplo, las de pruebas, como `UsuarioTest`) pueden estar exceptuadas.
+- Los métodos tienen su propia regla: [MissingJavadocMethod](checkstyle-MissingJavadocMethodCheck).

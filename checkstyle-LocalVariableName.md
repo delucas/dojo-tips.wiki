@@ -1,59 +1,64 @@
-Si te apareció este error, significa que el nombre de una variable local no sigue las reglas de estilo del proyecto.
+El nombre de una variable local no respeta el formato del proyecto. Las variables se escriben en *lowerCamelCase*: empiezan con minúscula, no llevan guiones bajos, y cada palabra nueva empieza con mayúscula (`sumaTotal`).
 
-Respetar la convención de nombres en las variables no es solo una cuestión de estilo, sino de comunicación y mantenimiento del código. Cuando todos usamos nombres predecibles y consistentes, el código se vuelve más fácil de leer, entender y modificar, incluso por otras personas (o por nosotros mismos en el futuro). Además, las herramientas automáticas como Checkstyle pueden ayudarnos a detectar errores más fácilmente si el código sigue ciertas reglas claras. En equipos de trabajo, estas convenciones evitan malentendidos y aseguran que todos escribamos de forma coherente, como si habláramos un mismo idioma.
-
-## 🔍 ¿Qué es una variable local?
-Es una variable declarada dentro de un método, o en los parámetros de un bloque catch, por ejemplo:
+## ¿Qué hice mal?
+Una variable local es la que declarás adentro de un método, y solo existe mientras ese método se ejecuta. Su nombre tiene que estar en lowerCamelCase.
 
 ```java
-void sumar() {
-  int resultado = 0; // ← variable local
+// Incorrecto: empiezan con mayúscula o usan guion bajo
+int Resultado = 0;
+int cantidad_intentos = 5;
+int X = 9;
+```
+
+```java
+// Correcto
+int resultado = 0;
+int cantidadIntentos = 5;
+int x = 9;
+```
+
+## ¿Por qué importa?
+En Java, la forma de escribir un nombre te dice qué es, antes de leer nada más: si empieza con mayúscula es una clase (`Scanner`), si empieza con minúscula es una variable (`scanner`), y si está toda en mayúsculas es una constante (`MAXIMO`). Una variable llamada `Resultado` se confunde con una clase, y `X` con una constante.
+
+Cuando todo el código respeta estas reglas, se lee más rápido, porque no hace falta adivinar qué es cada cosa. Y es lo que espera cualquier persona que programe en Java, incluidos tus docentes y compañeros.
+
+## Cómo corregirlo
+1. Pasá la primera letra a minúscula.
+2. Si el nombre tiene varias palabras, juntalas y poné en mayúscula la primera letra de cada palabra a partir de la segunda: `nombre_usuario` pasa a `nombreUsuario`.
+3. Aprovechá para que el nombre diga qué guarda: `temp_1` no explica nada; `precioConDescuento`, sí.
+4. Usá la opción de renombrar del IDE (en Eclipse, *Alt+Shift+R* sobre el nombre), así se actualizan todos los usos.
+
+## Más ejemplos
+```java
+// Incorrecto
+double Promedio = suma / cantidad;
+String nombre_completo = nombre + " " + apellido;
+```
+
+```java
+// Correcto
+double promedio = suma / cantidad;
+String nombreCompleto = nombre + " " + apellido;
+```
+
+Dentro de un ciclo:
+
+```java
+// Incorrecto
+for (String Alumno : alumnos) {
+    int Nota_Final = calcularNota(Alumno);
+    registrar(Alumno, Nota_Final);
 }
 ```
 
-## 💥 ¿Qué hice mal?
-Este error aparece cuando el nombre de la variable no empieza con minúscula o no tiene el formato esperado. Por ejemplo:
-
 ```java
-int Resultado = 0; // ❌ empieza con mayúscula
-int nombre_1 = 5;  // ❌ contiene guión bajo
-int X = 9;         // ❌ solo una letra mayúscula
-```
-✔️ En cambio, estos nombres son correctos:
-
-```java
-int resultado = 0;
-int nombreUsuario1 = 5;
+// Correcto
+for (String alumno : alumnos) {
+    int notaFinal = calcularNota(alumno);
+    registrar(alumno, notaFinal);
+}
 ```
 
-### 🤔 ¿Y qué pasa con variables como i, j?
-En muchos proyectos se permite usar letras sueltas como i o j solo en bucles for, como contadores:
-
-```java
-for (int i = 0; i < 10; i++) {} // ✅ OK
-```
-
-Pero si usás i o j fuera de un bucle, podría marcarse como error dependiendo de las reglas que estén configuradas:
-
-```java
-int i = 0; // ⚠️ Puede marcarse como violación si no está permitido
-```
-
-## ✅ ¿Cómo evito este error?
-Simple: poné nombres de variables locales que empiecen en minúscula, y que sean claros y descriptivos. Evitá usar mayúsculas al principio o guiones bajos en el medio del nombre.
-
-## 👍 Buenos ejemplos:
-
-```java
-contador
-sumaTotal
-nombreUsuario
-```
-
-## 👎 Malos ejemplos:
-
-```java
-X
-Nombre
-temp_1
-```
+## Para tener en cuenta
+- Las variables de una sola letra en minúscula, como `i` o `x`, están permitidas. Pero si el nombre tiene dos o más caracteres, el segundo no puede ser mayúscula: `xMaximo` da error. Fuera del contador de un `for`, un nombre descriptivo casi siempre es mejor.
+- Si el nombre tiene una sigla (`ID`, `URL`), ver [AbbreviationAsWordInName](checkstyle-AbbreviationAsWordInNameCheck).

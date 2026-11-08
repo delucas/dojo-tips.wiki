@@ -1,99 +1,112 @@
-Si te apareció este error, significa que el comentario Javadoc está ubicado en un lugar incorrecto dentro del código.
+Escribiste un comentario Javadoc (`/** ... */`) en un lugar donde no documenta nada. Un Javadoc solo tiene sentido justo antes de la declaración de una clase, un método, un constructor o un atributo.
 
-El Javadoc es una herramienta muy útil para documentar clases, métodos o atributos, pero para que funcione bien y sea reconocido por las herramientas automáticas, debe estar justo antes de lo que documenta, sin líneas vacías ni código intermedio.
-
-## 🔍 ¿Qué es un Javadoc mal ubicado?
-Es cuando el comentario de Javadoc:
-- No está pegado a la declaración de la clase, método o atributo que describe.
-- Está separado por líneas vacías o comentarios normales.
-- Está en un lugar que no corresponde, por ejemplo, antes de una importación o en medio de código que no documenta.
-
-✔️ Correcto:
+## ¿Qué hice mal?
+El Javadoc no es un comentario cualquiera: la herramienta que genera la documentación (también llamada Javadoc) lo "engancha" con la declaración que tiene inmediatamente después, y así arma la documentación de esa clase o método. Si después del Javadoc no viene una declaración (por ejemplo, porque está adentro de un método o antes de un `import`), no se engancha con nada y se pierde.
 
 ```java
-/**
- * Esta clase representa un usuario.
- */
-public class Usuario {
+// Incorrecto: Javadoc adentro de un método, sobre una variable local
+public void procesar() {
     /**
-     * Obtiene el nombre del usuario.
+     * Cantidad de elementos procesados.
      */
-    public String getNombre() {
-        return nombre;
-    }
+    int cantidad = 0;
+    // ...
 }
 ```
-❌ Incorrecto (Javadoc separado por línea vacía):
 
 ```java
-/** 
- * Esta clase representa un usuario.
+// Correcto: para explicar código dentro de un método se usa un comentario común
+public void procesar() {
+    // Cantidad de elementos procesados.
+    int cantidad = 0;
+    // ...
+}
+```
+
+## ¿Por qué importa?
+Un Javadoc mal ubicado no aparece en ningún lado: ni en la documentación generada ni cuando pasás el mouse por encima en el IDE. Escribiste documentación que nadie va a ver.
+
+Además, confunde a quien lee: `/**` le dice "esto documenta lo que viene abajo", y si lo que viene abajo no es una clase, método o atributo, el mensaje no tiene sentido.
+
+## Cómo corregirlo
+Mirá qué hay justo después del Javadoc que marca el error:
+- Si es código dentro de un método, cambiá `/**` por `//` (o `/*`): es un comentario común.
+- Si está antes de un `import` o de `package`, movelo para que quede justo antes de `public class ...`.
+- Si quedó entre una anotación (como `@Override`) y el método, subilo para que quede antes de la anotación.
+- Si hay dos Javadoc seguidos, unilos en uno solo.
+
+## Más ejemplos
+Javadoc antes de los `import`:
+
+```java
+// Incorrecto
+/**
+ * Representa un producto del catálogo.
  */
+import java.util.List;
 
-// línea vacía aquí
-
-public class Usuario {
+public class Producto {
+    // ...
 }
 ```
-❌ Incorrecto (Javadoc en lugar equivocado):
 
 ```java
+// Correcto
 import java.util.List;
 
 /**
- * Esta clase representa un usuario.
- */
-public class Usuario {
-}
-```
-
-## 💥 ¿Qué hice mal?
-Este error aparece cuando:
-- Ponés el Javadoc en un lugar donde no corresponde (antes de imports, variables locales, o en medio de código).
-- Dejás líneas vacías o comentarios entre el Javadoc y el elemento documentado.
-- Documentás algo que no puede tener Javadoc (como variables locales o dentro de métodos).
-
-## ✅ ¿Cómo evito este error?
-- Asegurate que el Javadoc esté justo antes de la declaración que documenta, sin líneas vacías ni otros comentarios en medio.
-- Usá Javadoc sólo para clases, métodos, atributos públicos o protegidos (según las reglas del proyecto).
-- No pongas Javadoc para variables locales o dentro de bloques de código (métodos).
-
-## 👍 Buenos ejemplos:
-```java
-/**
- * Clase que representa un producto.
+ * Representa un producto del catálogo.
  */
 public class Producto {
-
-    /**
-     * Precio del producto.
-     */
-    private double precio;
-
-    /**
-     * Devuelve el precio.
-     */
-    public double getPrecio() {
-        return precio;
-    }
+    // ...
 }
 ```
 
-## 👎 Malos ejemplos:
+Javadoc entre la anotación y el método:
 
 ```java
+// Incorrecto
+@Override
+/**
+ * Devuelve una descripción legible del producto.
+ */
+public String toString() {
+    return nombre + " ($" + precio + ")";
+}
+```
+
+```java
+// Correcto
+/**
+ * Devuelve una descripción legible del producto.
+ */
+@Override
+public String toString() {
+    return nombre + " ($" + precio + ")";
+}
+```
+
+Dos Javadoc seguidos (el primero no documenta nada):
+
+```java
+// Incorrecto
 /**
  * Precio del producto.
  */
-
-private double precio;  // ❌ Javadoc separado por línea vacía
-
-// O
-
-public void metodo() {
-    /**
-     * Variable local x.  ❌ Javadoc para variable local, no permitido
-     */
-    int x = 5;
-}
+/**
+ * En pesos, con IVA incluido.
+ */
+private double precio;
 ```
+
+```java
+// Correcto
+/**
+ * Precio del producto, en pesos y con IVA incluido.
+ */
+private double precio;
+```
+
+## Para tener en cuenta
+- Aunque no siempre lo marque como error, conviene que el Javadoc quede pegado a lo que documenta, sin líneas en blanco en el medio: así se ve claramente a qué corresponde.
+- Si lo que falta es el Javadoc, ver [MissingJavadocType](checkstyle-MissingJavadocTypeCheck) y [MissingJavadocMethod](checkstyle-MissingJavadocMethodCheck).

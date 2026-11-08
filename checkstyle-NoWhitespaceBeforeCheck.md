@@ -1,52 +1,64 @@
-Si te apareció este error, significa que hay un espacio en blanco donde no debería haberlo, justo antes de un símbolo o carácter especial en tu código.
+Hay un espacio de más antes de una coma, de un punto y coma, de un punto o de un `++`/`--`. En este proyecto, esos símbolos van pegados a lo que tienen antes.
 
-Aunque pueda parecer un detalle menor, esos espacios de más pueden romper la uniformidad del código, hacerlo más difícil de leer o incluso confundir a las herramientas automáticas.
+## ¿Qué hice mal?
+Algunos símbolos "se apoyan" en lo que viene antes: la coma y el punto y coma cierran lo anterior, el punto une un objeto con su método (`lista.add`), y `++` incrementa la variable que tiene a su izquierda. Por eso no llevan espacio adelante.
 
-## 🔍 ¿Qué es un espacio en blanco "antes" que está mal?
-Es cuando ponés un espacio justo antes de ciertos símbolos donde la convención indica que no debe haber espacio. Por ejemplo, antes de estos símbolos:
-- Paréntesis de apertura (
-- Punto y coma ;
-- Comas ,
-- Operadores como . (punto para acceso a miembros)
-- Corchetes [ en accesos a arreglos
-
-Así:
 ```java
-funcion (arg1, arg2);   // ❌ espacio antes del paréntesis de apertura
-lista .add(elemento);   // ❌ espacio antes del punto
-array [0] = 5;          // ❌ espacio antes del corchete
+// Incorrecto: espacios antes de la coma, del punto y del punto y coma
+lista .add(nombre , edad) ;
 ```
 
-## 💥 ¿Qué hice mal?
-Este error aparece cuando escribís cosas como:
 ```java
-miMetodo (param);    // ❌ no debe haber espacio antes del '('
-objeto .metodo();   // ❌ no debe haber espacio antes del '.'
-array [indice] = 10; // ❌ no debe haber espacio antes del '['
+// Correcto
+lista.add(nombre, edad);
 ```
 
-En cambio, lo correcto es:
+## ¿Por qué importa?
+Un espacio en un lugar inesperado hace que el ojo "corte" donde no corresponde. `lista .add(...)` parece dos cosas separadas, cuando en realidad es una sola: el método `add` de `lista`. Y `nombre , edad` se ve desprolijo, como un texto con espacio antes de la coma.
+
+Es una regla chiquita, pero es de las que hacen que el código se vea cuidado y uniforme.
+
+## Cómo corregirlo
+Borrá el espacio que hay justo antes de:
+- una **coma**: `sumar(a, b)`
+- un **punto y coma**: `return total;`
+- un **punto**: `persona.getNombre()`
+- un **`++` o `--`** que va después de la variable: `i++`
+
+El formateador del IDE (en Eclipse, *Ctrl+Shift+F*) los borra solo.
+
+## Más ejemplos
 ```java
-miMetodo(param);
-objeto.metodo();
-array[indice] = 10;
+// Incorrecto
+System.out .println("Hola") ;
 ```
 
-## ✅ ¿Cómo evito este error?
-- No pongas espacio antes de los paréntesis, puntos, comas, corchetes ni punto y coma.
-- Usá el formateador automático del IDE, que normalmente elimina esos espacios sobrantes.
-- Revisá tu código para que los símbolos estén pegados al elemento anterior cuando corresponda.
-
-## 👍 Buenos ejemplos:
 ```java
+// Correcto
 System.out.println("Hola");
-lista.add(elemento1, elemento2);
-array[0] = valor;
 ```
 
-## 👎 Malos ejemplos:
 ```java
-System.out .println("Hola");
-lista .add(elemento1 , elemento2);
-array [0] = valor ;
+// Incorrecto
+for (int i = 0 ; i < 10 ; i ++) {
+    procesar(i);
+}
 ```
+
+```java
+// Correcto
+for (int i = 0; i < 10; i++) {
+    procesar(i);
+}
+```
+
+## Para tener en cuenta
+- Cuando encadenás muchas llamadas, sí podés cortar la línea antes del punto. Esto está permitido, porque es un salto de línea y no un espacio:
+
+  ```java
+  // Correcto
+  String resultado = texto
+          .trim()
+          .toUpperCase();
+  ```
+- El espacio entre el nombre de un método y su `(` lo controla [MethodParamPad](checkstyle-MethodParamPadCheck).

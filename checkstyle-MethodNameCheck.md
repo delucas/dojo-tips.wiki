@@ -1,91 +1,67 @@
-Si te apareció este error, significa que el nombre de un método no cumple con el formato requerido por las reglas de estilo.
+El nombre de un método no respeta el formato del proyecto. Los métodos se escriben en *lowerCamelCase*: empiezan con minúscula, no llevan guiones bajos, y cada palabra nueva empieza con mayúscula (`calcularTotal`).
 
-Este check usa una expresión regular (regexp) para definir cómo deben escribirse los nombres de los métodos. Por defecto en Checkstyle, la regla suele ser que los métodos estén en _lowerCamelCase_ (primera letra minúscula, sin guiones bajos, usando mayúsculas internas para separar palabras).
-
-## 🔍 ¿Qué es un nombre de método inválido?
-
-Es un método que no coincide con la expresión regular configurada. La regexp por defecto es algo como `^[a-z][a-zA-Z0-9]*$`
-
-Esto significa:
-
-✅ Debe empezar con minúscula (a-z).
-✅ Puede contener letras y números.
-❌ No se permiten guiones bajos _.
-❌ No se permiten espacios ni caracteres especiales.
-❌ No puede empezar con mayúscula.
-
-**Ejemplos**
-
-✔️ Correcto:
+## ¿Qué hice mal?
+Checkstyle compara el nombre de cada método con un patrón. En este proyecto es `^[a-z][a-z0-9][a-zA-Z0-9]*$`, que quiere decir: el nombre tiene al menos dos caracteres, los dos primeros en minúscula (o el segundo, un número), y después solo letras y números (nada de `_`, `-` ni tildes).
 
 ```java
-public void calcularTotal() { }
-public int obtenerValor1() { return 1; }
-private boolean esValido() { return true; }
-```
-
-❌ Incorrecto:
-
-```java
-public void CalcularTotal() { }   // ❌ empieza con mayúscula
-public void calcular_total() { }  // ❌ usa guion bajo
-public void calcular()Total { }   // ❌ carácter inválido
-public void 123metodo() { }       // ❌ empieza con número
-```
-
-## 💥 ¿Qué hice mal?
-
-Este error suele aparecer cuando:
-- Nombrás métodos con mayúscula inicial (confundiendo con nombres de clases).
-- Usás guiones bajos como en C o Python.
-- Copiás código de otro lenguaje con otras convenciones.
-- Te olvidás de la convención Java y escribís algo rápido sin fijarte.
-
-## ✅ ¿Cómo evito este error?
-- Usá siempre lowerCamelCase para métodos.
-- 👉 Empezá en minúscula y uní las palabras con mayúsculas internas.
-- No uses guiones bajos ni otros símbolos.
-- Asegurate de que tu IDE tenga activado el formateador o sugerencias de nombres.
-
-✔️ Correcto:
-
-```java
-public void mostrarMensaje() { }
-```
-
-❌ Incorrecto:
-
-```java
-public void MostrarMensaje() { }
-```
-
-## 👍 Buenos ejemplos:
-```java
-public class Calculadora {
-
-    public int sumar(int a, int b) {
-        return a + b;
-    }
-
-    private void imprimirResultado(int valor) {
-        System.out.println("Resultado: " + valor);
-    }
+// Incorrecto: empieza con mayúscula
+public void CalcularTotal() {
+    // ...
 }
 ```
 
-## 👎 Malos ejemplos:
 ```java
-public class Calculadora {
-
-    public int Sumar(int a, int b) {  // ❌ empieza con mayúscula
-        return a + b;
-    }
-
-    private void imprimir_resultado(int valor) {  // ❌ guion bajo
-        System.out.println("Resultado: " + valor);
-    }
+// Correcto
+public void calcularTotal() {
+    // ...
 }
 ```
 
-💡 Tip final:
-Seguir las reglas de nombres de métodos en Java no es solo cuestión de estilo: facilita la lectura, mantiene la coherencia y hace que tu código sea entendible para cualquier programador Java.
+## ¿Por qué importa?
+En Java, la forma de escribir un nombre te dice qué es: si empieza con mayúscula es una clase (`Calculadora`), si empieza con minúscula es un método o una variable (`calcularTotal`). Un método llamado `CalcularTotal` se confunde con una clase, y quien lo lee tiene que detenerse a pensar qué es.
+
+Los guiones bajos (`calcular_total`) son la convención de otros lenguajes, como Python o C. En Java no se usan, y verlos en un método llama la atención como algo fuera de lugar.
+
+## Cómo corregirlo
+1. Pasá la primera letra a minúscula.
+2. Si el nombre tiene varias palabras, juntalas y poné en mayúscula la primera letra de cada palabra a partir de la segunda: `imprimir_resultado` pasa a `imprimirResultado`.
+3. Usá la opción de renombrar del IDE (en Eclipse, *Alt+Shift+R* sobre el nombre), así se actualizan también todas las llamadas al método.
+
+## Más ejemplos
+Con guion bajo:
+
+```java
+// Incorrecto
+private void imprimir_resultado(int valor) {
+    System.out.println("Resultado: " + valor);
+}
+```
+
+```java
+// Correcto
+private void imprimirResultado(int valor) {
+    System.out.println("Resultado: " + valor);
+}
+```
+
+Con tilde:
+
+```java
+// Incorrecto
+public boolean esVálido() {
+    return true;
+}
+```
+
+```java
+// Correcto
+public boolean esValido() {
+    return true;
+}
+```
+
+## Para tener en cuenta
+- Por la regla del segundo carácter, un nombre como `xMover()` da error aunque esté en camelCase: elegí un nombre más descriptivo, como `moverEnX()`.
+- Los métodos de prueba (los que tienen `@Test`) son la excepción: pueden usar `_` para separar partes del nombre, como `sumar_dosPositivos_devuelveLaSuma()`.
+- Un buen nombre de método suele empezar con un verbo, porque un método *hace* algo: `calcularTotal`, `mostrarMensaje`, `esValido`.
+- Si el nombre tiene una sigla (`ID`, `URL`), ver [AbbreviationAsWordInName](checkstyle-AbbreviationAsWordInNameCheck).

@@ -1,101 +1,76 @@
-Si te apareció este error, significa que declaraste una variable muy lejos del lugar donde realmente la usás.
+Declaraste una variable muchas líneas antes de usarla por primera vez. En este proyecto, las variables se declaran cerca del lugar donde se usan: entre la declaración y el primer uso no puede haber más de 3 instrucciones.
 
-En Java, lo recomendable es declarar las variables lo más cerca posible de su primer uso. Esto hace que el código sea más claro, más fácil de mantener, y evita tener variables “muertas” que no aportan nada hasta que, mucho más abajo, aparecen usadas.
+## ¿Qué hice mal?
+Es común declarar todas las variables al principio del método, "por las dudas", y usarlas recién mucho más abajo. En Java no hace falta: podés declarar cada variable justo en el momento en que la necesitás, y eso es lo que pide esta regla.
 
-## 🔍 ¿Qué es una declaración de variable demasiado lejana?
-
-Es cuando escribís algo como:
-
-❌ Declarás la variable arriba de todo...
-✔️ ...pero recién la usás mucho después.
-
-Por ejemplo:
 ```java
-public void procesar() {
-    int suma; // ❌ declarada muy arriba
-
-    // Muchas líneas de código...
-    realizarCalculos();
-    verificarDatos();
-
-    // Recién acá la usamos
-    suma = obtenerValor() + 10;
-    System.out.println(suma);
+// Incorrecto: total se declara arriba pero se usa cinco instrucciones después
+public void procesarPedido() {
+    double total = 0;
+    validarCliente();
+    validarStock();
+    calcularEnvio();
+    reservarProductos();
+    total = calcularTotal();
+    cobrar(total);
 }
 ```
 
-En este caso, la variable suma debería haberse declarado justo antes de usarse.
-
-✔️ Forma correcta:
 ```java
-public void procesar() {
-    realizarCalculos();
-    verificarDatos();
-
-    int suma = obtenerValor() + 10; // ✅ declarada donde corresponde
-    System.out.println(suma);
+// Correcto: total se declara justo cuando se necesita
+public void procesarPedido() {
+    validarCliente();
+    validarStock();
+    calcularEnvio();
+    reservarProductos();
+    double total = calcularTotal();
+    cobrar(total);
 }
 ```
 
-## 💥 ¿Qué hice mal?
-Este error suele aparecer cuando:
-- Declarás todas las variables al principio del método (un hábito de otros lenguajes).
-- Copiás y pegás código y dejás declaraciones olvidadas arriba.
-- Tenés variables que pensabas usar antes, pero terminaste usándolas mucho después.
-- Declarás variables "por costumbre" aunque todavía no sabés si las vas a usar.
+## ¿Por qué importa?
+Cuando leés `double total = 0;` al principio del método, tu cabeza empieza a "seguir" esa variable: ¿dónde se usa?, ¿cambia en el medio? Si recién aparece diez líneas más abajo, tuviste que tenerla en mente todo ese tiempo para nada.
 
-## ✅ ¿Cómo evito este error?
-- Declaralas justo antes de usarlas.
-- Si una variable se usa en un bucle, declarála adentro del bucle si no se necesita fuera.
-- Evitá “acumular” variables arriba del método.
-- En Java moderno, no hace falta declararlas todas al principio.
+Declarar cerca del uso tiene otras ventajas:
+- La variable nace con su valor real (`= calcularTotal()`), en lugar de un valor de relleno como `0` o `null` que nadie usa.
+- Si más adelante movés o borrás ese bloque de código, la variable se va con él, y no queda una declaración huérfana arriba.
 
-Usá inicialización al declarar cuando sea posible:
+## Cómo corregirlo
+1. Buscá la variable que marca el error.
+2. Encontrá la primera línea donde se usa.
+3. Mové la declaración justo antes de esa línea. Si podés, uní la declaración con la primera asignación: `double total = calcularTotal();`.
 
-✔️ Correcto:
+## Más ejemplos
+Varias variables declaradas al principio:
+
 ```java
-int resultado = calcular(); 
-System.out.println(resultado);
-```
-
-❌ Incorrecto:
-```java
-int resultado;
-// ...
-resultado = calcular();
-System.out.println(resultado);
-```
-
-Si una variable no se usa, borrala. Checkstyle también te va a marcar las variables sin uso.
-
-## 👍 Buenos ejemplos:
-```java
-public class Calculadora {
-
-    public int sumarYMultiplicar(int a, int b, int factor) {
-        int suma = a + b;            // ✅ declarada donde se usa
-        int resultado = suma * factor;
-        return resultado;
-    }
+// Incorrecto
+public void imprimirResumen(Curso curso) {
+    String titulo = curso.getNombre();
+    int inscriptos = curso.getCantidadInscriptos();
+    mostrarEncabezado();
+    mostrarFecha();
+    mostrarDocente(curso);
+    mostrarSeparador();
+    System.out.println(titulo + ": " + inscriptos + " inscriptos");
 }
 ```
 
-## 👎 Malos ejemplos:
 ```java
-public class Calculadora {
-
-    public int sumarYMultiplicar(int a, int b, int factor) {
-        int resultado;  // ❌ demasiado lejos del uso
-        int suma;       // ❌ también mal ubicada
-
-        // muchas líneas sin usarlas...
-
-        suma = a + b;
-        resultado = suma * factor;
-        return resultado;
-    }
+// Correcto
+public void imprimirResumen(Curso curso) {
+    mostrarEncabezado();
+    mostrarFecha();
+    mostrarDocente(curso);
+    mostrarSeparador();
+    String titulo = curso.getNombre();
+    int inscriptos = curso.getCantidadInscriptos();
+    System.out.println(titulo + ": " + inscriptos + " inscriptos");
 }
 ```
 
-💡 Tip final:
-Declarar variables cerca de su uso hace que el código sea más limpio, menos propenso a errores y más fácil de leer. Checkstyle te obliga a mantener este hábito saludable.
+## Para tener en cuenta
+- A veces mover la declaración cambia el resultado, si las instrucciones del medio modifican algo que la variable usa (por ejemplo, si `calcularEnvio()` cambia el pedido antes de `calcularTotal()`). Antes de mover, fijate que el valor sea el mismo.
+- La distancia máxima permitida (3) es la que usa Checkstyle por defecto; puede variar según la configuración del proyecto.
+- Aunque esta regla no lo exige, una variable que solo se usa dentro de un ciclo conviene declararla adentro del ciclo.
+- Si una variable no se usa en ningún lado, borrala.
